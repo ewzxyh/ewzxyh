@@ -35,6 +35,16 @@ export function RootDocument({
         <Providers locale={locale} restoreChoice={restoreChoice}>
           {children}
         </Providers>
+        {/* Visits go to the self-hosted OpenAnalytics (site "ewzxyh"); the oa_pk_ key is public by design. */}
+        {process.env.NODE_ENV === "production" && (
+          <Script
+            id="open-analytics"
+            src="https://c.analytics.ewzxyh.com/oa.js"
+            data-collector="https://c.analytics.ewzxyh.com"
+            data-key="oa_pk_Z7hYakOdR_-a99JCzd5RBrBxV6BS1XbX"
+            strategy="afterInteractive"
+          />
+        )}
       </body>
     </html>
   )
