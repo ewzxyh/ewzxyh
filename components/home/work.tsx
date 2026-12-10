@@ -48,14 +48,21 @@ const ecosystems: {
   also?: { slug: string; label: TranslationKey }
   flip?: boolean
 }[] = [
-  { id: "casepay", name: "CasePay", url: "https://casepay.com.br", tone: "green", numbers: [7, 2269, 619] },
+  {
+    id: "casepay",
+    name: "CasePay",
+    url: "https://casepay.com.br",
+    tone: "green",
+    numbers: [13, 2269, 615],
+    also: { slug: "casepay-empresas", label: "work.casepay.business" },
+  },
   {
     id: "lotohub",
     name: "LotoHub",
     url: "https://lotohub.com.br",
     tone: "blue",
-    numbers: [1837, 751, 47],
-    also: { slug: "marketplace-api", label: "work.lotohub.agencies" },
+    numbers: [1837, 751, 42],
+    also: { slug: "marketplace-api", label: "work.lotohub.api" },
     flip: true,
   },
   {
@@ -70,7 +77,7 @@ const ecosystems: {
 
 // The background of the block that shows a product on its project page: the colour of its ecosystem's panel here.
 export function panelOf(slug: string) {
-  const item = ecosystems.find((ecosystem) => ecosystem.id === slug || ecosystem.also?.slug === slug)
+  const item = ecosystems.find((ecosystem) => slug.startsWith(ecosystem.id) || ecosystem.also?.slug === slug)
   return item ? tones[item.tone].panel : "bg-stone-100"
 }
 

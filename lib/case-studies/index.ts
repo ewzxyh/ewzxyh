@@ -4,7 +4,9 @@ import { translate } from "../content-i18n"
 import { projects } from "../profile"
 import { translations } from "../translations"
 import type { SiteLocale } from "../site"
+import { caseAgencia } from "./case-agencia"
 import { casepay } from "./casepay"
+import { casepayEmpresas } from "./casepay-empresas"
 import { caseshop } from "./caseshop"
 import { casezap } from "./casezap"
 import { chatcase } from "./chatcase"
@@ -14,6 +16,7 @@ import { lorenzpay } from "./lorenzpay"
 import { loteriaAmazonas } from "./loteria-amazonas"
 import { loteriaCaseshop } from "./loteria-caseshop"
 import { lotohub } from "./lotohub"
+import { lotohubMarketplace } from "./lotohub-marketplace"
 import { marketplaceApi } from "./marketplace-api"
 import { seloesgo } from "./seloesgo"
 import type { CaseStudy } from "./types"
@@ -21,7 +24,23 @@ import type { CaseStudy } from "./types"
 export type { CaseStudy, CaseStudyMedia, Shot } from "./types"
 
 const all: Record<string, CaseStudy> = Object.fromEntries(
-  [grapnel, grapnelAgentes, lotohub, casepay, seloesgo, marketplaceApi, casezap, chatcase, loteriaAmazonas, loteriaCaseshop, caseshop, lorenzpay].map(
+  [
+    grapnel,
+    grapnelAgentes,
+    lotohub,
+    marketplaceApi,
+    lotohubMarketplace,
+    casepay,
+    casepayEmpresas,
+    seloesgo,
+    casezap,
+    chatcase,
+    caseAgencia,
+    loteriaAmazonas,
+    loteriaCaseshop,
+    caseshop,
+    lorenzpay,
+  ].map(
     (study) => [study.slug, study],
   ),
 )

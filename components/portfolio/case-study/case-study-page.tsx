@@ -190,7 +190,7 @@ export function CaseStudyPage({
             ))}
             <div className="col-span-2">
               <dt className="text-sm text-stone-500">{t("case.stack")}</dt>
-              <dd className="mt-1 text-pretty text-base leading-7 text-stone-600">{study.stack.join(" · ")}</dd>
+              <dd className="mt-1 text-pretty text-base leading-7 text-stone-600">{study.stack.join(" · ")}</dd>
             </div>
           </dl>
         </div>

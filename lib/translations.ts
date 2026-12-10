@@ -31,33 +31,34 @@ const ptBR = {
   "hero.title.a": "Três ecossistemas em produção.",
   "hero.title.b": "Um engenheiro",
   "hero.sub":
-    "Sou Enzo Yoshida. Fundei a CasePay, o LotoHub e a Grapnel e construí a engenharia das três sozinho.",
+    "Sou Enzo Yoshida, fundador da CasePay, do LotoHub e da Grapnel. Cuido do produto e da engenharia, da primeira conversa com o cliente à operação.",
   "hero.cta": "Ver os três ecossistemas",
   "hero.imageAlt": "Retrato de Enzo Yoshida",
   "hero.reel": "Telas reais dos três produtos",
 
   // Home: the three ecosystems
-  "work.title": "Três produtos. Cada um, um ecossistema inteiro",
-  "work.lede": "Web, app, API, pagamentos, IA e operação. Produto, design, código e deploy feitos por mim.",
+  "work.title": "Três produtos que viraram ecossistemas",
+  "work.lede": "Web, app, API, pagamentos, IA e operação, do produto ao deploy.",
   "work.caseStudy": "Ler o estudo de caso",
   "work.live": "Ver no ar",
   "work.counted": "Números contados nos repositórios em dezembro de 2026.",
   "work.scene": "Demonstração animada do produto",
 
-  "work.lotohub.role": "Fundador e único engenheiro",
+  "work.lotohub.role": "Fundador · produto e engenharia",
   "work.lotohub.line": "Tudo da lotérica em um lugar: site, bolões, WhatsApp, redes sociais e gestão.",
   "work.lotohub.n1": "arquivos de teste",
   "work.lotohub.n2": "migrações de banco",
   "work.lotohub.n3": "rotinas agendadas",
-  "work.lotohub.agencies": "LotoHub Agências",
+  "work.lotohub.api": "LotoHub API",
 
-  "work.casepay.role": "Cofundador e único engenheiro",
-  "work.casepay.line": "Cobrança PIX, CRM e aviso ao cliente em um só fluxo, com o dinheiro direto na conta de quem vende.",
+  "work.casepay.role": "Cofundador · produto e engenharia",
+  "work.casepay.line": "PIX direto na conta de quem vende, com CRM e aviso ao cliente no mesmo fluxo.",
   "work.casepay.n1": "provedores de pagamento",
   "work.casepay.n2": "commits",
   "work.casepay.n3": "arquivos de teste",
+  "work.casepay.business": "CasePay Empresas",
 
-  "work.grapnel.role": "Fundador e único engenheiro",
+  "work.grapnel.role": "Fundador · produto e engenharia",
   "work.grapnel.line": "Um link para toda a equipe no WhatsApp, e o mesmo WhatsApp ligado a agentes de IA por MCP ou API.",
   "work.grapnel.n1": "ferramentas MCP",
   "work.grapnel.n2": "operações de WhatsApp",
@@ -110,19 +111,19 @@ const ptBR = {
     "Meu estúdio de produto. Crio produtos próprios, como a Grapnel (distribuição de contatos e gestão de números de WhatsApp para equipes de vendas) e a Grapnel para agentes (WhatsApp para agentes de IA, por MCP e API), e desenvolvo sob medida para startups, empresas e empreendedores: MVPs, SaaS, dashboards, APIs, integrações e automações. Entre os trabalhos estão o Loteria Marketplace, o site da Loteria Amazonas e a landing page da LorenzPay.",
   "experience.casepay.role": "Cofundador e engenheiro líder",
   "experience.casepay.desc":
-    "Cofundei a CasePay, plataforma que gera cobranças PIX e boleto, confirma o pagamento automaticamente, avisa o cliente e registra tudo no CRM, para lotéricas e empresas. Desenvolvi o produto de ponta a ponta, da primeira versão em Laravel à atual em Next.js: sete provedores de pagamento, CRM com histórico por cliente, app para iOS e Android, API pública, métricas da operação e IA para ler comprovantes e triar mensagens.",
+    "Cofundei a CasePay, plataforma que gera cobranças PIX e boleto, confirma o pagamento automaticamente, avisa o cliente e registra tudo no CRM, com o dinheiro direto na conta de quem vende. Atende lotéricas e, com a CasePay Empresas, pequenas empresas. Desenvolvi o produto da primeira versão em Laravel à atual em Next.js: 13 provedores de pagamento, CRM com histórico por cliente, app para iOS e Android, API pública e IA para ler comprovantes e triar mensagens.",
   "experience.case.role": "Engenheiro de produto líder",
   "experience.case.desc":
-    "Lidero o desenvolvimento do ecossistema de produtos da Case e coordeno a equipe de desenvolvedores. Criei o CaseZap (gestão de instâncias de WhatsApp com painel, métricas, financeiro e automações) e o Case Dashboard (hub que integra as plataformas da Case e de parceiros), além do site e das ferramentas da ChatCase, das duas frentes da CaseShop (bolões on-line e loja no WhatsApp) e de dezenas de sites e landing pages para clientes. Também gerencio o Google Ads, incluindo a certificação de jogos de azar que o Google exige para anunciar loterias.",
+    "Lidero o desenvolvimento do ecossistema de produtos da Case e coordeno a equipe de desenvolvedores. Criei o CaseZap (gestão de instâncias e links de WhatsApp com painel, métricas, leads e cobrança) e o Case Dashboard (hub que integra as plataformas da Case e de parceiros), além do site da Case, do site e das ferramentas da ChatCase, das duas frentes da CaseShop (bolões on-line e loja no WhatsApp) e de dezenas de sites e landing pages para clientes. Também gerencio o Google Ads, incluindo a certificação de jogos de azar que o Google exige para anunciar loterias.",
   "experience.lotohub.role": "Fundador",
   "experience.lotohub.desc":
-    "Fundei e desenvolvo o LotoHub, SaaS que cria o site de uma lotérica em minutos: bolões, resultados, endereço e botão de WhatsApp, com prévia antes de pagar. Os bolões entram por foto ou direto do Marketplace CAIXA, por uma API própria em Go que sincroniza catálogo, resultados e premiações. A mesma base atende o LotoHub Agências, painel e API para as agências acompanharem os bolões de cada UL. Usado pela Case e por lotéricas parceiras.",
+    "Fundei e desenvolvo o LotoHub, que reúne tudo da lotérica em um lugar: site com bolões e resultados, WhatsApp que atende e cobra por PIX, redes sociais no automático, gestão de clientes e fechamento de caixa por foto. Os bolões entram por foto ou direto do Marketplace CAIXA, pela LotoHub API, em Go, que também atende lotéricas e outros sistemas. O LotoHub Marketplace reúne os bolões das lotéricas numa vitrine pública. Usado pela Case e por lotéricas parceiras.",
   "experience.seloesgo.role": "Product Engineer",
   "experience.seloesgo.desc":
     "Fui contratado como designer e percebi que as artes das lotéricas eram montadas uma a uma. Criei um sistema integrado à API da ConectaLot que gera e distribui as artes automaticamente para mais de 630 lotéricas em Goiás: o que levava horas passou a levar segundos.",
   "experience.loteria.role": "Product Engineer",
   "experience.loteria.desc":
-    "Sou o responsável técnico pelo e-commerce da Loteria Amazonas (Rainha do Jogo), lotérica de Goiânia desde 1989. Desenvolvi o site em Next.js com CMS próprio, a vitrine de bolões com fechamento pelo WhatsApp e a automação do atendimento, e gerencio o Google Ads com a certificação de jogos de azar.",
+    "Sou o responsável técnico pelo site da Loteria Amazonas (Rainha do Jogo), lotérica de Goiânia desde 1989. O site começou como projeto próprio em Next.js e hoje roda no LotoHub, com domínio próprio: vitrine de bolões oficiais com pedido pelo WhatsApp e resultados das loterias. Também gerencio o Google Ads com a certificação de jogos de azar.",
   "experience.lovtok.role": "Fundador",
   "experience.lovtok.desc":
     "E-commerce de bem-estar sexual e autocuidado. Cuido da operação de ponta a ponta: loja em WordPress, experiência de compra, design, campanhas no Google Ads e vendas.",
@@ -206,32 +207,33 @@ const enUS: Messages = {
   "hero.title.a": "Three ecosystems in production.",
   "hero.title.b": "One engineer",
   "hero.sub":
-    "I'm Enzo Yoshida. I founded CasePay, LotoHub and Grapnel and built the engineering of all three on my own.",
+    "I'm Enzo Yoshida, founder of CasePay, LotoHub and Grapnel. I own the product and the engineering, from the first customer conversation to running it in production.",
   "hero.cta": "See the three ecosystems",
   "hero.imageAlt": "Portrait of Enzo Yoshida",
   "hero.reel": "Real screens from the three products",
 
-  "work.title": "Three products. Each one a whole ecosystem",
-  "work.lede": "Web, mobile, API, payments, AI and operations. Product, design, code and deployment done by me.",
+  "work.title": "Three products that grew into ecosystems",
+  "work.lede": "Web, mobile, API, payments, AI and operations, from product to deployment.",
   "work.caseStudy": "Read the case study",
   "work.live": "See it live",
   "work.counted": "Numbers counted in the repositories in December 2026.",
   "work.scene": "Animated demo of the product",
 
-  "work.lotohub.role": "Founder and sole engineer",
+  "work.lotohub.role": "Founder · product and engineering",
   "work.lotohub.line": "Everything a lottery retailer runs, in one place: website, lottery pools, WhatsApp, social media and management.",
   "work.lotohub.n1": "test files",
   "work.lotohub.n2": "database migrations",
   "work.lotohub.n3": "scheduled jobs",
-  "work.lotohub.agencies": "LotoHub Agencies",
+  "work.lotohub.api": "LotoHub API",
 
-  "work.casepay.role": "Co-founder and sole engineer",
-  "work.casepay.line": "PIX charges, a CRM and customer notices in one flow, with the money going straight into the seller's own bank account.",
+  "work.casepay.role": "Co-founder · product and engineering",
+  "work.casepay.line": "PIX straight into the seller's own bank account, with a CRM and customer notices in the same flow.",
   "work.casepay.n1": "payment providers",
   "work.casepay.n2": "commits",
   "work.casepay.n3": "test files",
+  "work.casepay.business": "CasePay Empresas",
 
-  "work.grapnel.role": "Founder and sole engineer",
+  "work.grapnel.role": "Founder · product and engineering",
   "work.grapnel.line": "One link for a whole sales team on WhatsApp, and the same WhatsApp connected to AI agents over MCP or an API.",
   "work.grapnel.n1": "MCP tools",
   "work.grapnel.n2": "WhatsApp operations",
@@ -280,19 +282,19 @@ const enUS: Messages = {
     "My product studio. I build my own products, such as Grapnel (contact distribution and WhatsApp number management for sales teams) and Grapnel for agents (WhatsApp for AI agents, over MCP and an API), and custom work for startups, companies and founders: MVPs, SaaS products, dashboards, APIs, integrations and automations. Work includes Loteria Marketplace, the Loteria Amazonas website and the LorenzPay landing page.",
   "experience.casepay.role": "Co-founder and lead engineer",
   "experience.casepay.desc":
-    "I co-founded CasePay, a platform that creates PIX and boleto charges, confirms payment automatically, notifies the customer and records everything in a CRM, for lottery retailers and businesses. I built the product end to end, from the first version in Laravel to the current one in Next.js: seven payment providers, a CRM with per-customer history, an iOS and Android app, a public API, operational metrics and AI that reads receipts and triages messages.",
+    "I co-founded CasePay, a platform that creates PIX and boleto charges, confirms payment automatically, notifies the customer and records everything in a CRM, with the money going straight into the seller's account. It serves lottery retailers and, through CasePay Empresas, small businesses. I built the product from the first version in Laravel to the current one in Next.js: 13 payment providers, a CRM with per-customer history, an iOS and Android app, a public API and AI that reads receipts and triages messages.",
   "experience.case.role": "Lead product engineer",
   "experience.case.desc":
-    "I lead the development of Case's product ecosystem and coordinate the development team. I built CaseZap (WhatsApp instance management with a dashboard, analytics, billing and automations) and Case Dashboard (a hub that connects Case's and partners' platforms), plus ChatCase's website and tools, both sides of CaseShop (online lottery pools and a WhatsApp store) and dozens of websites and landing pages for clients. I also run Google Ads, including the gambling certification Google requires to advertise lotteries.",
+    "I lead the development of Case's product ecosystem and coordinate the development team. I built CaseZap (WhatsApp instance and link management with a dashboard, analytics, leads and billing) and Case Dashboard (a hub that connects Case's and partners' platforms), plus Case's own website, ChatCase's website and tools, both sides of CaseShop (online lottery pools and a WhatsApp store) and dozens of websites and landing pages for clients. I also run Google Ads, including the gambling certification Google requires to advertise lotteries.",
   "experience.lotohub.role": "Founder",
   "experience.lotohub.desc":
-    "I founded and build LotoHub, a SaaS that creates a lottery retailer's website in minutes: lottery pools, results, address and a WhatsApp button, with a preview before paying. Pools come in from a photo or straight from the CAIXA Marketplace through an in-house Go API that syncs the catalog, results and prizes. The same base powers LotoHub Agencies, a panel and API for agencies to follow the pools of each retailer unit. Used by Case and partner retailers.",
+    "I founded and build LotoHub, which puts everything a lottery retailer runs in one place: a website with pools and results, WhatsApp that replies and charges by PIX, automated social media, customer management and cash closing from a photo. Pools come in from a photo or straight from the CAIXA Marketplace through LotoHub API, in Go, which also serves retailers and other systems. LotoHub Marketplace gathers the retailers' pools in a public storefront. Used by Case and partner retailers.",
   "experience.seloesgo.role": "Product Engineer",
   "experience.seloesgo.desc":
     "I was hired as a designer and noticed that every lottery retailer's artwork was assembled by hand. I built a system on top of the ConectaLot API that generates and distributes the artwork automatically to more than 630 lottery retailers in Goiás, turning hours of work into seconds.",
   "experience.loteria.role": "Product Engineer",
   "experience.loteria.desc":
-    "I am the technical lead for the e-commerce site of Loteria Amazonas (Rainha do Jogo), a lottery retailer in Goiânia since 1989. I built the site in Next.js with a custom CMS, the lottery pool storefront that closes sales on WhatsApp and the customer service automation, and I run Google Ads under the gambling certification.",
+    "I am the technical lead for the website of Loteria Amazonas (Rainha do Jogo), a lottery retailer in Goiânia since 1989. The site started as a standalone Next.js project and now runs on LotoHub with its own domain: a storefront of official pools with orders on WhatsApp and the latest lottery results. I also run Google Ads under the gambling certification.",
   "experience.lovtok.role": "Founder",
   "experience.lovtok.desc":
     "An e-commerce store for sexual wellness and self-care. I run it end to end: the WordPress store, the shopping experience, design, Google Ads campaigns and sales.",
@@ -357,7 +359,7 @@ export const docCopy = {
     "about.p1":
       "Sou **Enzo Hideki Yoshida**, AI Engineer, Product Engineer e Forward Deployed Engineer, fundador da **Ewzxyh Labs**. Há mais de 5 anos transformo operações manuais em produtos digitais: entendo o processo, desenho a solução e escrevo o código, do banco de dados à interface.",
     "about.p2":
-      "Fundei e construí sozinho três ecossistemas que estão em produção. O **LotoHub** cria o site de uma lotérica em minutos, a **CasePay** junta PIX, CRM e aviso ao cliente, e a **Grapnel** distribui os contatos de cada campanha entre os vendedores no WhatsApp e liga esse mesmo WhatsApp a agentes de IA por MCP ou API. A automação da **SELOESGO** gera as artes de mais de 630 lotéricas em segundos.",
+      "Fundei três ecossistemas que estão em produção e cuido do produto e da engenharia de cada um. O **LotoHub** reúne tudo da lotérica em um lugar, a **CasePay** junta PIX direto na conta, CRM e aviso ao cliente, e a **Grapnel** distribui os contatos de cada campanha entre os vendedores no WhatsApp e liga esse mesmo WhatsApp a agentes de IA por MCP ou API. A automação da **SELOESGO** gera as artes de mais de 630 lotéricas em segundos.",
     "about.p3":
       "Construo quase tudo com **Next.js**, **TypeScript**, **Go** e **PostgreSQL**, e cuido também do que fica por trás da interface: APIs, pagamentos, integrações, IA e deploy. Desde setembro de 2026 faço pós-graduação em Cibersegurança na NBCC, no Canadá, e sigo atendendo projetos remotos.",
     "services.title": "Da ideia à operação",
@@ -374,7 +376,7 @@ export const docCopy = {
     "about.p1":
       "I'm **Enzo Hideki Yoshida**, an AI Engineer, Product Engineer and Forward Deployed Engineer, and the founder of **Ewzxyh Labs**. For more than 5 years I have been turning manual operations into digital products: I learn the process, design the solution and write the code, from the database to the interface.",
     "about.p2":
-      "I founded and built three ecosystems on my own, and all three are in production. **LotoHub** builds a lottery retailer's website in minutes, **CasePay** brings PIX payments, a CRM and customer notices together, and **Grapnel** spreads each campaign's contacts across a sales team on WhatsApp and connects that same WhatsApp to AI agents over MCP or an API. The **SELOESGO** automation generates artwork for more than 630 lottery retailers in seconds.",
+      "I founded three ecosystems that are in production and I own the product and the engineering of each. **LotoHub** puts everything a lottery retailer runs in one place, **CasePay** brings PIX straight into the seller's account together with a CRM and customer notices, and **Grapnel** spreads each campaign's contacts across a sales team on WhatsApp and connects that same WhatsApp to AI agents over MCP or an API. The **SELOESGO** automation generates artwork for more than 630 lottery retailers in seconds.",
     "about.p3":
       "I build almost everything with **Next.js**, **TypeScript**, **Go** and **PostgreSQL**, and I also own what sits behind the interface: APIs, payments, integrations, AI and deployment. Since September 2026 I have been in a postgraduate program in Cybersecurity at NBCC in Canada, and I keep taking on remote projects.",
     "services.title": "From idea to operation",

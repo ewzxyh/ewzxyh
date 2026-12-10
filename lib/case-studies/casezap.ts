@@ -4,95 +4,148 @@ import type { CaseStudy } from "./types"
 export const casezap: CaseStudy = {
   slug: "casezap",
   summary: tx(
-    "Gerenciador de instâncias de WhatsApp para a Case e seus clientes, com painel, métricas, financeiro e automações.",
-    "A WhatsApp instance manager for Case and its customers, with a dashboard, analytics, billing and automations.",
+    "Gerenciador de instâncias e links de WhatsApp para os clientes da ChatCase, com análises de cliques, leads, cobrança por PIX ou cartão e painel administrativo.",
+    "A WhatsApp instance and link manager for ChatCase customers, with click analytics, leads, PIX or card billing and an admin panel.",
   ),
   seoDescription: tx(
-    "Estudo de caso do CaseZap: SaaS em Next.js para gerenciar instâncias de WhatsApp, com login por OTP ou PIN, workspaces e integração com a ChatCase.",
-    "CaseZap case study: a Next.js SaaS to manage WhatsApp instances, with OTP or PIN sign-in, workspaces and a ChatCase integration.",
+    "Estudo de caso do CaseZap: SaaS em Next.js e Supabase para instâncias e links de WhatsApp, com acesso por código ou PIN, PIX, Stripe e servidor MCP.",
+    "CaseZap case study: a Next.js and Supabase SaaS for WhatsApp instances and links, with code or PIN sign-in, PIX, Stripe and an MCP server.",
   ),
   role: tx("Criação e desenvolvimento na Case", "Created and built at Case"),
   client: "Case Agência Digital",
   status: tx("Em produção · acesso para clientes", "In production · customer access only"),
   platform: tx("SaaS web instalável (PWA)", "Installable web SaaS (PWA)"),
-  links: [],
-  stack: ["Next.js", "WhatsApp", "PWA", "Vercel"],
+  links: [{ label: tx("casezap.chatcase.com.br (acesso para clientes)", "casezap.chatcase.com.br (customer sign-in)"), url: "https://casezap.chatcase.com.br" }],
+  stack: ["Next.js", "Supabase", "WhatsApp", "Stripe", "MCP", "PWA", "Vercel"],
   challenge: [
     tx(
-      "Operar muitas instâncias de WhatsApp, de clientes diferentes, exige ver em um só lugar quais estão conectadas, quanto cada uma é usada e quanto cada cliente paga.",
-      "Running many WhatsApp instances for different customers means seeing in one place which ones are connected, how much each is used and what each customer pays.",
+      "Os clientes da ChatCase usam vários números de WhatsApp, cada um em uma instância. Faltava um lugar para criar e conectar essas instâncias, ver quais caíram e pagar pelas adicionais sem depender do suporte.",
+      "ChatCase customers use several WhatsApp numbers, each on its own instance. They needed one place to create and connect those instances, see which ones dropped and pay for extra ones without going through support.",
+    ),
+    tx(
+      "Quem divulga um número em anúncios também quer repartir os contatos entre os atendentes e saber quais links trazem conversas.",
+      "Anyone who advertises a number also wants to split contacts among agents and know which links bring conversations.",
     ),
   ],
   solution: [
     tx(
-      "O CaseZap reúne as instâncias em um painel por workspace, com métricas, financeiro e automações, e funciona também como canal de WhatsApp dentro da ChatCase. O acesso é sem senha, por código enviado por e-mail (OTP) ou PIN, e o painel pode ser instalado como aplicativo.",
-      "CaseZap gathers the instances in a dashboard per workspace, with analytics, billing and automations, and also works as a WhatsApp channel inside ChatCase. Sign-in is passwordless, with an emailed one-time code (OTP) or a PIN, and the dashboard can be installed as an app.",
+      "O CaseZap reúne as instâncias de cada workspace em um painel: criar, conectar por QR Code, etiquetar, bloquear e acompanhar o status. Cada workspace pago da ChatCase tem uma instância gratuita. As demais são compradas por PIX ou cartão, no plano mensal ou anual, com cupons.",
+      "CaseZap gathers each workspace's instances in one dashboard: create, connect by QR code, tag, lock and follow the status. Every paid ChatCase workspace gets one free instance. Extra ones are bought by PIX or card, on a monthly or yearly plan, with coupons.",
+    ),
+    tx(
+      "Os links de WhatsApp repartem os cliques entre vários números e mantêm o mesmo visitante com o mesmo atendente. As análises mostram cliques, conversões, aparelhos, países, origens e UTMs, e a tela de leads lista quem clicou e mandou mensagem. O acesso é por código enviado por e-mail ou por PIN de 6 dígitos, e o painel instala como aplicativo.",
+      "WhatsApp links split clicks among several numbers and keep the same visitor with the same agent. Analytics show clicks, conversions, devices, countries, referrers and UTMs, and the leads screen lists who clicked and sent a message. Sign-in uses an emailed code or a 6-digit PIN, and the dashboard installs as an app.",
     ),
   ],
   contributions: [
-    tx("Produto e interface do painel", "Product and dashboard interface"),
-    tx("Workspaces e acesso por OTP ou PIN", "Workspaces and OTP or PIN sign-in"),
-    tx("Métricas, financeiro e automações", "Analytics, billing and automations"),
-    tx("Canal de WhatsApp dentro da ChatCase", "WhatsApp channel inside ChatCase"),
-    tx("Aplicativo instalável (PWA)", "Installable app (PWA)"),
+    tx("Produto e interface do painel do cliente e do admin", "Product and interface of the customer dashboard and the admin"),
+    tx("Instâncias: criação, conexão por QR Code, etiquetas e aviso de desconexão", "Instances: creation, QR code connection, tags and disconnection notices"),
+    tx("Links com rodízio de números, QR Code e análises de cliques", "Links with number rotation, QR codes and click analytics"),
+    tx("Cobrança por PIX (CasePay) e cartão (Stripe), com cupons", "Billing by PIX (CasePay) and card (Stripe), with coupons"),
+    tx("Acesso por código no e-mail ou PIN, conferido no workspace da ChatCase", "Sign-in by emailed code or PIN, checked against the ChatCase workspace"),
+    tx("Servidor MCP do admin, com OAuth", "Admin MCP server, with OAuth"),
   ],
   features: [
     {
       title: tx("Instâncias", "Instances"),
-      description: tx("Conexão e status de cada número em um só lugar.", "Connection and status of every number in one place."),
+      description: tx(
+        "Criar, conectar por QR Code e ver o status de cada número, em cartões ou lista, com etiquetas.",
+        "Create, connect by QR code and see the status of every number, as cards or a list, with tags.",
+      ),
     },
     {
-      title: tx("Métricas", "Analytics"),
-      description: tx("Uso por instância e por cliente.", "Usage per instance and per customer."),
+      title: tx("Links de WhatsApp", "WhatsApp links"),
+      description: tx(
+        "Um link reparte os cliques entre vários números e mensagens, com pastas, lixeira e QR Code.",
+        "One link splits clicks among several numbers and messages, with folders, a trash and a QR code.",
+      ),
     },
     {
-      title: tx("Financeiro", "Billing"),
-      description: tx("Cobrança e controle por cliente.", "Charges and controls per customer."),
+      title: tx("Análises", "Analytics"),
+      description: tx(
+        "Cliques, conversões, aparelhos, navegadores, países, origens, horários e UTMs, por link ou no total.",
+        "Clicks, conversions, devices, browsers, countries, referrers, hours and UTMs, per link or overall.",
+      ),
     },
     {
-      title: tx("Automações", "Automations"),
-      description: tx("Fluxos ligados às instâncias.", "Flows attached to the instances."),
+      title: "Leads",
+      description: tx(
+        "Quem clicou e mandou mensagem, por atendente, com exportação em CSV.",
+        "Who clicked and sent a message, per agent, with CSV export.",
+      ),
     },
     {
-      title: tx("Login sem senha", "Passwordless sign-in"),
-      description: tx("Código por e-mail ou PIN, dentro do workspace.", "An emailed code or a PIN, inside the workspace."),
+      title: tx("Pagamentos", "Payments"),
+      description: tx(
+        "Instâncias extras por PIX Copia e Cola ou cartão, plano mensal ou anual, com cupom e renovação.",
+        "Extra instances by PIX or card, on a monthly or yearly plan, with coupons and renewal.",
+      ),
+    },
+    {
+      title: tx("Chamados e logs", "Tickets and logs"),
+      description: tx(
+        "Suporte por chamados dentro do painel e registro de atividade do workspace para o proprietário.",
+        "Support tickets inside the dashboard and a workspace activity log for the owner.",
+      ),
     },
   ],
   engineering: [
     {
-      title: tx("Next.js instalável", "An installable Next.js app"),
+      title: tx("Next.js e Supabase no Vercel", "Next.js and Supabase on Vercel"),
       description: tx(
-        "Painel em Next.js no Vercel, que o cliente instala como aplicativo pelo navegador.",
-        "A Next.js dashboard on Vercel that customers install as an app from the browser.",
+        "203 rotas de API, 64 migrations e 11 tarefas agendadas, que sincronizam o status das instâncias, renovam cobranças e avisam desconexões.",
+        "203 API routes, 64 migrations and 11 scheduled jobs that sync instance status, renew charges and send disconnection notices.",
       ),
     },
     {
-      title: tx("Multi-tenant por workspace", "Multi-tenant by workspace"),
+      title: tx("Acesso sem senha", "Passwordless sign-in"),
       description: tx(
-        "Cada cliente entra no próprio workspace com o ID e o e-mail de acesso.",
-        "Each customer signs in to their own workspace with its ID and their access email.",
+        "Código de 6 dígitos por e-mail, válido por 10 minutos e conferido no workspace da ChatCase, ou PIN de 6 dígitos definido pelo proprietário. Três PINs errados bloqueiam o acesso por uma hora.",
+        "A 6-digit emailed code, valid for 10 minutes and checked against the ChatCase workspace, or a 6-digit PIN set by the owner. Three wrong PINs block sign-in for an hour.",
       ),
     },
     {
-      title: tx("Canal dentro da ChatCase", "A channel inside ChatCase"),
+      title: tx("Mesmo visitante, mesmo atendente", "Same visitor, same agent"),
       description: tx(
-        "O CaseZap aparece como canal \"CaseZap WA API\" ao lado da API oficial do WhatsApp na plataforma de chatbots.",
-        "CaseZap shows up as the \"CaseZap WA API\" channel next to the official WhatsApp API in the chatbot platform.",
+        "O redirecionamento guarda um identificador em cookie por 400 dias e devolve o visitante ao número que o atendeu. Se essa instância desconectar, ele recebe outro número.",
+        "The redirect keeps an identifier in a cookie for 400 days and sends the visitor back to the number that served them. If that instance disconnects, they get another number.",
       ),
     },
+    {
+      title: tx("Meta Pixel e API de Conversões", "Meta Pixel and Conversions API"),
+      description: tx(
+        "Os links disparam o Pixel, e o evento de lead vai pelo servidor quando a mensagem com o código de conversão chega.",
+        "Links fire the Pixel, and the lead event is sent server-side when the message carrying the conversion code arrives.",
+      ),
+    },
+    {
+      title: tx("Admin com MCP", "Admin with MCP"),
+      description: tx(
+        "O admin expõe um servidor MCP em /api/mcp, com OAuth e três níveis de permissão, para consultar e operar o painel por assistentes de IA.",
+        "The admin exposes an MCP server at /api/mcp, with OAuth and three permission levels, to query and operate the panel from AI assistants.",
+      ),
+    },
+  ],
+  highlights: [
+    { value: "1", label: tx("instância gratuita por workspace pago da ChatCase", "free instance per paid ChatCase workspace") },
+    { value: tx("400 dias", "400 days"), label: tx("com o mesmo visitante no mesmo atendente", "keeping the same visitor with the same agent") },
+    { value: tx("PIX ou cartão", "PIX or card"), label: tx("para comprar instâncias extras", "to buy extra instances") },
   ],
   media: {
     desktop: {
       src: "/projects/casezap/desktop.webp",
       width: 2880,
       height: 1800,
-      alt: tx("Tela de acesso do CaseZap", "CaseZap sign-in screen"),
+      alt: tx(
+        "Painel do CaseZap no tema claro: links de redirecionamento, instâncias de WhatsApp e status da assinatura",
+        "CaseZap dashboard in the light theme: redirect links, WhatsApp instances and subscription status",
+      ),
     },
     mobile: {
       src: "/projects/casezap/mobile.webp",
       width: 780,
       height: 1688,
-      alt: tx("Acesso do CaseZap no celular", "CaseZap sign-in on a phone"),
+      alt: tx("Painel do CaseZap no celular", "CaseZap dashboard on a phone"),
     },
     og: "/projects/casezap/og.jpg",
   },

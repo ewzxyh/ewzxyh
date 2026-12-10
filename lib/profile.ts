@@ -176,7 +176,7 @@ export const workExperience: ExperienceItem[] = [
     tags: ["nextjs", "pix", "payments", "crm", "restApis", "appSecurity", "laravel", "entrepreneurship"],
     logo: "/empresas/casepay.svg",
     logoBg: "#eef5e9",
-    projects: ["casepay"],
+    projects: ["casepay", "casepay-empresas"],
   },
   {
     company: "Case Agência Digital",
@@ -188,7 +188,7 @@ export const workExperience: ExperienceItem[] = [
     tags: ["nextjs", "typescript", "react", "laravel", "restApis", "whatsappApi", "googleAds", "saas", "fullStack", "teamLeadership", "webgl", "gsap", "postgresql", "productDevelopment"],
     logo: "/empresas/case.svg",
     logoBg: "#fff1e5",
-    projects: ["casezap", "chatcase", "loteria-caseshop", "caseshop"],
+    projects: ["casezap", "chatcase", "case-agencia", "loteria-caseshop", "caseshop"],
   },
   {
     company: "LotoHub",
@@ -200,7 +200,7 @@ export const workExperience: ExperienceItem[] = [
     tags: ["saas", "productEngineering", "productDevelopment", "nextjs", "typescript", "go", "restApis", "ecommerce", "softwareDevelopment"],
     logo: "/empresas/lotohub.svg",
     logoBg: "#eaedff",
-    projects: ["lotohub", "marketplace-api"],
+    projects: ["lotohub", "marketplace-api", "lotohub-marketplace"],
   },
   {
     company: "SELOESGO",
@@ -318,27 +318,42 @@ export const projects: Project[] = [
     context: { "pt-BR": "Fundador", "en-US": "Founder" },
     description: {
       "pt-BR":
-        "Cria o site de uma lotérica em minutos, com bolões, resultados, endereço e botão de WhatsApp. Prévia antes de pagar, bolões por foto ou pelo Marketplace CAIXA, um Radar que mostra quais bolões abrir, chat com respostas automáticas e artes para divulgar.",
+        "Tudo da lotérica em um lugar: site com bolões e resultados, WhatsApp que atende e cobra por PIX, redes sociais no automático, gestão de clientes com score e fechamento de caixa por foto. Os bolões entram pelo Marketplace CAIXA ou por foto, e o Radar mostra quais abrir.",
       "en-US":
-        "Builds a lottery retailer's website in minutes, with lottery pools, results, address and a WhatsApp button. Preview before paying, pools from a photo or the CAIXA Marketplace, a Radar that shows which pools to open, a chat with automatic replies and promo artwork.",
+        "Everything a lottery retailer runs, in one place: a website with pools and results, WhatsApp that replies and charges by PIX, automated social media, customer management with a score and cash closing from a photo. Pools come in from the CAIXA Marketplace or a photo, and the Radar shows which ones to open.",
     },
     tags: ["Next.js", "Supabase", "Stripe", "Multi-tenant"],
     url: "https://lotohub.com.br",
   },
   {
-    // The agency product at api.loteriamarketplace.com.br/agencia (the Loteria Marketplace API with its panel).
+    // LotoHub API at api.lotohub.com.br (it was api.loteriamarketplace.com.br/agencia until November 2026).
     id: "marketplace-api",
-    title: { "pt-BR": "LotoHub Agências", "en-US": "LotoHub Agencies" },
+    title: "LotoHub API",
     kind: { "pt-BR": "Painel e API", "en-US": "Panel and API" },
     context: "LotoHub",
     description: {
       "pt-BR":
-        "Painel e API para agências lotéricas acompanharem os bolões das suas ULs no marketplace da CAIXA, do registro ao resultado oficial: entrada por código no e-mail, UL conferida no catálogo nacional, chaves de API com validade e cobrança por UL na Stripe.",
+        "Painel e API para lotéricas acompanharem os bolões das suas ULs no marketplace da CAIXA, do primeiro registro ao resultado oficial, com o histórico guardado depois que o bolão sai da lista. Entrada por código no e-mail, chaves de API com validade, feed de alterações por cursor e cobrança por UL na Stripe.",
       "en-US":
-        "A panel and API for lottery agencies to follow their units' pools on CAIXA's marketplace, from the first record to the official result: e-mail code sign-in, units checked against the national catalog, API keys with expiry and per-unit billing on Stripe.",
+        "A panel and API for lottery retailers to follow their units' pools on CAIXA's marketplace, from the first record to the official result, with the history kept after a pool leaves the list. E-mail code sign-in, API keys with expiry, a cursor feed of changes and per-unit billing on Stripe.",
     },
-    tags: ["Go", "React", { "pt-BR": "API REST", "en-US": "REST API" }, "Stripe"],
-    url: "https://api.loteriamarketplace.com.br/agencia/",
+    tags: ["Go", "SQLite", "React", { "pt-BR": "API REST", "en-US": "REST API" }, "Stripe"],
+    url: "https://api.lotohub.com.br",
+  },
+  {
+    // The public storefront of the LotoHub ecosystem.
+    id: "lotohub-marketplace",
+    title: "LotoHub Marketplace",
+    kind: { "pt-BR": "Vitrine de bolões", "en-US": "Pool storefront" },
+    context: "LotoHub",
+    description: {
+      "pt-BR":
+        "Vitrine pública que reúne os bolões de lotéricas com prêmio, chances e preço da cota lado a lado. O apostador escolhe ali e paga no Loterias Online, o site oficial da CAIXA, ou direto com a lotérica; a vitrine não vende cotas nem recebe pagamentos.",
+      "en-US":
+        "A public storefront that gathers lottery retailers' pools with prize, odds and share price side by side. Buyers choose there and pay on Loterias Online, CAIXA's official site, or directly with the retailer; the storefront sells no shares and takes no payments.",
+    },
+    tags: ["Next.js", "Tailwind CSS", "Supabase", "MCP"],
+    url: "https://loteriamarketplace.com.br",
   },
   {
     id: "casepay",
@@ -347,26 +362,41 @@ export const projects: Project[] = [
     context: { "pt-BR": "Cofundador", "en-US": "Co-founder" },
     description: {
       "pt-BR":
-        "PIX, CRM e aviso ao cliente em um só fluxo para lotéricas: a cobrança PIX Copia e Cola sai em segundos, o pagamento é confirmado sozinho, o cliente é avisado e o CRM guarda o histórico. Inclui métricas da operação e metas por atendente.",
+        "PIX direto na conta da lotérica, CRM e aviso ao cliente em um só fluxo: a cobrança PIX Copia e Cola sai em segundos, o pagamento é confirmado automaticamente, o cliente é avisado por e-mail ou WhatsApp e o CRM guarda o histórico. Inclui bolões, fiado, caixa do dia e app para iOS e Android.",
       "en-US":
-        "PIX payments, a CRM and customer notices in one flow for lottery retailers: the PIX charge is ready in seconds, payment is confirmed automatically, the customer is notified and the CRM keeps the history. Includes operational metrics and per-agent goals.",
+        "PIX straight into the lottery retailer's bank account, a CRM and customer notices in one flow: the PIX charge is ready in seconds, payment is confirmed automatically, the customer is notified by email or WhatsApp and the CRM keeps the history. Includes pools, store credit, the day's cash total and an iOS and Android app.",
     },
     tags: ["Next.js", "PIX", "CRM", { "pt-BR": "Notificações", "en-US": "Notifications" }],
     url: "https://casepay.com.br",
   },
   {
+    // The same platform for small businesses, at empresas.casepay.com.br.
+    id: "casepay-empresas",
+    title: "CasePay Empresas",
+    kind: { "pt-BR": "Pagamentos e checkout", "en-US": "Payments and checkout" },
+    context: "CasePay",
+    description: {
+      "pt-BR":
+        "A CasePay para pequenas empresas, MEIs e autônomos: PIX direto na conta do Sicoob ou da Cora com baixa automática, gateways para cartão e boleto, produtos com checkout, links de pagamento, CRM, WhatsApp e e-mail no domínio da empresa, num painel só.",
+      "en-US":
+        "CasePay for small businesses, sole proprietors (MEIs) and the self-employed: PIX straight into a Sicoob or Cora account with automatic confirmation, gateways for cards and boleto, products with checkout, payment links, a CRM, WhatsApp and email on the company's own domain, in one panel.",
+    },
+    tags: ["Next.js", "PIX", "Checkout", "Gateways"],
+    url: "https://empresas.casepay.com.br",
+  },
+  {
     id: "seloesgo",
-    title: { "pt-BR": "SELOESGO Automação", "en-US": "SELOESGO Automation" },
-    kind: { "pt-BR": "Automação", "en-US": "Automation" },
+    title: "SELOESGO",
+    kind: { "pt-BR": "Pedidos e automação", "en-US": "Orders and automation" },
     context: "SELOESGO",
     description: {
       "pt-BR":
-        "Sistema integrado à ConectaLot que gera e distribui artes automaticamente para mais de 630 lotéricas em Goiás, reduzindo uma rotina manual de horas para segundos.",
+        "Página onde o lotérico de Goiás pede material de divulgação em 4 passos, paga por PIX copia e cola e envia o comprovante pelo WhatsApp, com painel para conferir pagamentos e retiradas. Antes dela, uma automação integrada à ConectaLot passou a gerar e distribuir as artes de mais de 630 lotéricas.",
       "en-US":
-        "System integrated with ConectaLot that automatically generates and distributes artwork to more than 630 lottery retailers in Goiás, cutting a manual routine from hours to seconds.",
+        "The page where lottery retailers in Goiás order promotional material in 4 steps, pay with a PIX copy-and-paste code and send the receipt on WhatsApp, with a panel to check payments and pickups. Before it, an automation on ConectaLot's data started generating and distributing artwork for more than 630 retailers.",
     },
-    tags: [{ "pt-BR": "Automação", "en-US": "Automation" }, "ConectaLot API", { "pt-BR": "Geração de imagens", "en-US": "Image generation" }, "Design Ops"],
-    note: { "pt-BR": "Sistema interno", "en-US": "Internal system" },
+    tags: ["Bun", "SQLite", "PIX", { "pt-BR": "Automação", "en-US": "Automation" }],
+    url: "https://seloesgo.loteriaamazonas.com.br",
   },
   {
     id: "casezap",
@@ -375,11 +405,12 @@ export const projects: Project[] = [
     context: "Case",
     description: {
       "pt-BR":
-        "Gerenciador de instâncias de WhatsApp com painel, métricas, financeiro e automações. Também funciona como canal de WhatsApp dentro da ChatCase.",
+        "Gerenciador de instâncias e links de WhatsApp para os clientes da ChatCase: painel, análises de cliques, leads e cobrança por PIX ou cartão.",
       "en-US":
-        "WhatsApp instance manager with a dashboard, analytics, billing and automations. It also works as a WhatsApp channel inside ChatCase.",
+        "WhatsApp instance and link manager for ChatCase customers: dashboard, click analytics, leads and billing by PIX or card.",
     },
     tags: ["Next.js", "WhatsApp", "Dashboard"],
+    url: "https://casezap.chatcase.com.br",
     note: { "pt-BR": "Acesso para clientes", "en-US": "Customer access only" },
   },
   {
@@ -389,12 +420,26 @@ export const projects: Project[] = [
     context: "Case",
     description: {
       "pt-BR":
-        "Plataforma de chatbots e automação com IA, parceira verificada da Meta na API oficial do WhatsApp. Desenvolvi o site, os geradores de link para WhatsApp e para lotéricas e a integração com o CaseZap.",
+        "Plataforma de chatbots e atendimento com IA na API oficial do WhatsApp, Meta Business Partner. Desenvolvi o site, os geradores de link para WhatsApp e para lotéricas, a central com 500 guias e a ligação com o CaseZap.",
       "en-US":
-        "AI chatbot and automation platform, a verified Meta Business Partner on the official WhatsApp API. I built the website, the WhatsApp and lottery link generators and the CaseZap integration.",
+        "Chatbot and AI customer service platform on the official WhatsApp API, a Meta Business Partner. I built the site, the WhatsApp and lottery link generators, the hub with 500 guides and the link to CaseZap.",
     },
-    tags: ["Next.js", "WhatsApp Business API", "Chatbots", { "pt-BR": "IA", "en-US": "AI" }],
+    tags: ["Next.js", "WhatsApp", "Chatbots", { "pt-BR": "IA", "en-US": "AI" }],
     url: "https://chatcase.com.br",
+  },
+  {
+    id: "case-agencia",
+    title: "Case Agência Digital",
+    kind: "Landing page",
+    context: "Case",
+    description: {
+      "pt-BR":
+        "Site da agência: uma página com os produtos, os clientes, o mapa das lotéricas atendidas e os serviços, em Next.js pré-renderizado. Os botões de contato abrem o WhatsApp do CEO com a mensagem pronta.",
+      "en-US":
+        "The agency's website: one page with its products, clients, a map of the lottery retailers it serves and its services, in prerendered Next.js. The contact buttons open the CEO's WhatsApp with a ready-made message.",
+    },
+    tags: ["Next.js", "React", "Tailwind CSS", "SEO"],
+    url: "https://caseagenciadigital.com.br",
   },
   {
     id: "loteria-amazonas",
@@ -403,11 +448,11 @@ export const projects: Project[] = [
     context: { "pt-BR": "Cliente", "en-US": "Client" },
     description: {
       "pt-BR":
-        "Site da lotérica Rainha do Jogo, em Goiânia desde 1989: vitrine de bolões oficiais da CAIXA com fechamento pelo WhatsApp, comprovante com nome e CPF, resultados, CMS próprio e campanhas no Google Ads.",
+        "Site da lotérica Rainha do Jogo, em Goiânia desde 1989, hoje publicado na LotoHub com domínio próprio: vitrine de bolões oficiais da CAIXA com pedido pelo WhatsApp, resultados de 11 loterias e campanhas no Google Ads.",
       "en-US":
-        "Website for the Rainha do Jogo lottery retailer, in Goiânia since 1989: a storefront for official CAIXA lottery pools that closes sales on WhatsApp, receipts with name and tax ID, results, a custom CMS and Google Ads campaigns.",
+        "Website of the Rainha do Jogo lottery retailer, in Goiânia since 1989, now published on LotoHub with its own domain: a storefront of official CAIXA pools with orders on WhatsApp, results for 11 lotteries and Google Ads campaigns.",
     },
-    tags: ["Next.js", "CMS", "WhatsApp", "Google Ads"],
+    tags: ["LotoHub", "Next.js", "WhatsApp", "Google Ads"],
     url: "https://loteriaamazonas.com.br",
   },
   {
@@ -417,9 +462,9 @@ export const projects: Project[] = [
     context: "Case",
     description: {
       "pt-BR":
-        "Loja de bolões on-line da lotérica CaseShop: prêmios estimados e resultados de todas as loterias da CAIXA, compra de cotas e atendimento pelo WhatsApp.",
+        "Loja de bolões on-line da Case, com um site por lotérica: prêmios estimados e resultados das loterias da CAIXA, cotas no carrinho e compra fechada pelo WhatsApp.",
       "en-US":
-        "Online lottery pool store for the CaseShop lottery retailer: estimated prizes and results for every CAIXA lottery, quota purchases and WhatsApp support.",
+        "Case's online lottery pool store, with one site per retailer: estimated jackpots and results for the CAIXA lotteries, shares in a cart and the purchase closed on WhatsApp.",
     },
     tags: ["Next.js", "Supabase", "E-commerce"],
     url: "https://caseshop.com.br",

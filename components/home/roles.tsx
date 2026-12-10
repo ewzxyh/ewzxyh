@@ -9,8 +9,8 @@ const roles = [
   { id: "fde", name: "Forward Deployed Engineer" },
 ] as const
 
-// Tools of the daily work, as the products' repositories list them.
-const stack = ["TypeScript", "Next.js", "React", "Go", "PostgreSQL", "Supabase", "Expo", "Stripe", "PIX", "MCP", "AI SDK", "Docker", "Coolify"]
+// Tools of the daily work. A no-break space keeps each "·" on the line of the word before it.
+const stack = ["TypeScript", "Next.js", "React", "Go", "Rust", "PostgreSQL", "SQLite", "Supabase", "Expo", "Stripe", "PIX", "MCP", "AI SDK", "OpenBot", "Docker", "Cloudflare", "Coolify"]
 
 export function Roles({ t }: { t: (key: TranslationKey) => string }) {
   return (
@@ -31,7 +31,7 @@ export function Roles({ t }: { t: (key: TranslationKey) => string }) {
           })}
         </ul>
 
-        <p className="mt-8 text-pretty text-base leading-7 text-stone-500 sm:mt-10">{stack.join(" · ")}</p>
+        <p className="mt-8 text-pretty text-base leading-7 text-stone-500 sm:mt-10">{stack.join(" · ")}</p>
       </div>
     </section>
   )

@@ -11,14 +11,14 @@ export const personName = "Enzo Hideki Yoshida"
 export const brandName = "Ewzxyh Labs"
 export const handle = "ewzxyh"
 
-// The three roles, then the proof: the three products, built by one engineer.
+// The three roles, then the proof: the three products he founded.
 export const siteDescription =
-  "AI Engineer, Product Engineer e Forward Deployed Engineer. Fundei e construí sozinho três ecossistemas em produção: CasePay, LotoHub e Grapnel."
+  "AI Engineer, Product Engineer e Forward Deployed Engineer. Fundei três ecossistemas em produção, CasePay, LotoHub e Grapnel, e cuido do produto e da engenharia."
 export const siteDescriptionEn =
-  "AI Engineer, Product Engineer and Forward Deployed Engineer. I founded and built three production ecosystems on my own: CasePay, LotoHub and Grapnel."
+  "AI Engineer, Product Engineer and Forward Deployed Engineer. I founded three production ecosystems, CasePay, LotoHub and Grapnel, and own their product and engineering."
 
 // Bump when the content of the page really changes: it feeds sitemap lastmod, JSON-LD dateModified and llms.txt.
-export const siteLastModified = "2026-12-09"
+export const siteLastModified = "2026-12-10"
 
 export const contactEmail = "yoshidaenzo@hotmail.com"
 export const whatsappNumber = "5562984268492"
@@ -97,9 +97,9 @@ const pageTitles: Record<SiteLocale, string> = {
 const pageDescriptions: Record<SiteLocale, string> = {
   "pt-BR": siteDescription,
   "en-US": siteDescriptionEn,
-  es: "AI Engineer, Product Engineer y Forward Deployed Engineer. Fundé y construí solo tres ecosistemas en producción: CasePay, LotoHub y Grapnel.",
-  "zh-CN": "AI 工程师、产品工程师、前线部署工程师（FDE）。独立创办并构建了三个已上线运行的产品生态：CasePay、LotoHub 和 Grapnel。",
-  ja: "AIエンジニア、プロダクトエンジニア、Forward Deployed Engineer。CasePay、LotoHub、Grapnel の3つのプロダクトを一人で立ち上げ、開発し、運用しています。",
+  es: "AI Engineer, Product Engineer y Forward Deployed Engineer. Fundé tres ecosistemas en producción, CasePay, LotoHub y Grapnel, y me encargo de su producto e ingeniería.",
+  "zh-CN": "AI 工程师、产品工程师、前线部署工程师（FDE）。创办了三个已上线运行的产品生态：CasePay、LotoHub 和 Grapnel，并负责它们的产品与工程。",
+  ja: "AIエンジニア、プロダクトエンジニア、Forward Deployed Engineer。CasePay、LotoHub、Grapnelの3つのプロダクトを創業し、プロダクトとエンジニアリングを担っています。",
 }
 
 export function pageTitle(locale: SiteLocale) {
