@@ -168,6 +168,7 @@
  "deploys since 31 Oct 2026": "自 2026 年 10 月 31 日以来的部署次数",
  "containers running": "个运行中的容器",
  "scheduled tasks on Coolify": "个 Coolify 上的定时任务",
+ "OpenBot with the orchestrator and the agents in groups: command and engineering, support, and LotoHub and CAIXA": "OpenBot 中的中央协调器和按组排列的智能体：指挥与工程、支持与客服，以及 LotoHub 与 CAIXA",
  "A SaaS that brings a lottery retailer's daily work into one place: a website with pools and results, automated WhatsApp, social media, customer management and cash closing, with a site preview before paying.": "一个把彩票站日常工作集中在一处的 SaaS：带合买和开奖结果的网站、自动化 WhatsApp、社交媒体、客户管理和现金日结，付款前可预览网站。",
  "LotoHub case study: a multi-tenant Next.js SaaS for lottery retailers, with website, pools, WhatsApp, social media and management, fed by a Go API.": "LotoHub 案例：面向彩票站的多租户 Next.js SaaS，含网站、合买、WhatsApp、社交媒体和管理，数据来自 Go API。",
  "A Case product, built by Ewzxyh Labs": "Case 旗下产品，由 Ewzxyh Labs 开发",

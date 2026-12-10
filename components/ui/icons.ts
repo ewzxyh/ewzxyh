@@ -29,6 +29,5 @@ export { SunIcon } from "@solar-icons/react/linear/sun"
 
 export { CheckCircleIcon } from "@solar-icons/react/bold/check-circle"
 export { QrCodeIcon } from "@solar-icons/react/bold-duotone/qr-code"
-export { ServerCheckIcon } from "@solar-icons/react/bold-duotone/server-check"
 
 export { GithubIcon, InstagramIcon, LinkedinIcon, WhatsappIcon, XIcon } from "./brand-icons"

@@ -9,6 +9,8 @@ export interface Shot {
   caption?: Text
   // The address shown in the browser frame, when it is not the project's own (a sign-in page, a sister site).
   address?: string
+  // A crop shown on phones instead, when the whole screen is too wide to read there (a desktop app).
+  narrow?: { src: string; width: number; height: number }
 }
 
 export interface CaseStudyMedia {

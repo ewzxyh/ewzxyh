@@ -3,7 +3,8 @@ import type { CaseStudy } from "./types"
 
 // Facts read on the server on 10 Dec 2026 (OpenBot's agent API, the Coolify and GlitchTip databases, systemd, docker).
 // OpenBot is a third-party product (Nightly Labs) that Enzo installs and runs: the copy says "runs", never "built".
-// No screens: the OpenBot, Coolify and GlitchTip panels show customer names and internal domains on the first screen.
+// The one screen is OpenBot's agent list, from Enzo's own capture (10 Dec 2026); the Coolify and GlitchTip panels stay
+// out, since they show customer names and internal domains on the first screen.
 export const openbot: CaseStudy = {
   slug: "openbot",
   summary: tx(
@@ -139,5 +140,16 @@ export const openbot: CaseStudy = {
     { value: "94", label: tx("contêineres no ar", "containers running") },
     { value: "104", label: tx("tarefas agendadas no Coolify", "scheduled tasks on Coolify") },
   ],
-  media: {},
+  media: {
+    desktop: {
+      src: "/projects/openbot/desktop.webp",
+      width: 2000,
+      height: 1155,
+      alt: tx(
+        "O OpenBot com o orquestrador e os agentes em grupos: comando e engenharia, suporte e atendimento, LotoHub e CAIXA",
+        "OpenBot with the orchestrator and the agents in groups: command and engineering, support, and LotoHub and CAIXA",
+      ),
+      narrow: { src: "/projects/openbot/narrow.webp", width: 460, height: 1023 },
+    },
+  },
 }

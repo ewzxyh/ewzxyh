@@ -168,6 +168,7 @@
  "deploys since 31 Oct 2026": "deploys desde el 31 oct 2026",
  "containers running": "contenedores en ejecución",
  "scheduled tasks on Coolify": "tareas programadas en Coolify",
+ "OpenBot with the orchestrator and the agents in groups: command and engineering, support, and LotoHub and CAIXA": "OpenBot con el orquestador y los agentes en grupos: mando e ingeniería, soporte y atención, y LotoHub y CAIXA",
  "A SaaS that brings a lottery retailer's daily work into one place: a website with pools and results, automated WhatsApp, social media, customer management and cash closing, with a site preview before paying.": "Un SaaS que reúne en un solo lugar el trabajo diario de una lotérica: un sitio web con apuestas compartidas y resultados, WhatsApp automatizado, redes sociales, gestión de clientes y cierre de caja, con vista previa del sitio antes de pagar.",
  "LotoHub case study: a multi-tenant Next.js SaaS for lottery retailers, with website, pools, WhatsApp, social media and management, fed by a Go API.": "Caso de estudio de LotoHub: un SaaS multi-tenant en Next.js para lotéricas, con sitio web, apuestas compartidas, WhatsApp, redes sociales y gestión, alimentado por una API en Go.",
  "A Case product, built by Ewzxyh Labs": "Un producto de Case, construido por Ewzxyh Labs",

@@ -2,7 +2,6 @@ import Image from "next/image"
 import type { SiteLocale } from "@/lib/site"
 import { htmlLangs, projectPath } from "@/lib/site"
 import type { TranslationKey } from "@/lib/translations"
-import { ServerCheckIcon } from "@/components/ui/icons"
 import { LazyScene } from "./scenes/lazy-scene"
 import { Action, column, SectionTitle } from "./ui"
 
@@ -35,11 +34,12 @@ const tones = {
     primary: "light",
     secondary: "glass",
   },
-  paper: {
-    panel: "bg-stone-100 text-stone-950",
-    muted: "text-stone-600",
-    chip: "bg-white text-stone-950",
-    rule: "border-stone-950/10",
+  // OpenBot's lilac and the near-black of its logo's eyes (openbot.run).
+  lilac: {
+    panel: "bg-[#d6adf2] text-[#040007]",
+    muted: "text-[#040007]/70",
+    chip: "bg-white/60 text-[#040007]",
+    rule: "border-[#040007]/12",
     primary: "ink",
     secondary: "soft",
   },
@@ -87,7 +87,7 @@ const ecosystems: {
   {
     id: "openbot",
     name: "OpenBot",
-    tone: "paper",
+    tone: "lilac",
     numbers: [35, 2403, 94],
     flip: true,
   },
@@ -100,11 +100,12 @@ export function panelOf(slug: string) {
 }
 
 function Logo({ id, name }: { id: EcosystemId; name: string }) {
-  // OpenBot is Nightly Labs' product, not his: the panel is named for the operation, with no borrowed logo.
+  // OpenBot's own mark (openbot.run); the panel is named for the operation, since OpenBot is Nightly Labs' product.
+  // The mark's square is the panel's colour, so a faint ring keeps its shape.
   if (id === "openbot")
     return (
       <span className="flex items-center gap-2.5">
-        <ServerCheckIcon className="size-8" />
+        <Image src="/brand/openbot.svg" alt="" width={240} height={240} className="size-9 rounded-[21%] ring-1 ring-[#040007]/15" />
         <span className="text-2xl font-semibold tracking-[-0.03em]">{name}</span>
       </span>
     )

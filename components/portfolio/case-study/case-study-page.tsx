@@ -2,14 +2,14 @@
 
 import { gsap } from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
-import Image from "next/image"
+import Image, { getImageProps } from "next/image"
 import Link from "next/link"
 import { type CSSProperties, type ReactNode, useEffect, useRef } from "react"
 import { Action, column, Mark } from "@/components/home/ui"
 import { useLoading } from "@/components/portfolio/loading-context"
 import { ArrowRightIcon } from "@/components/ui/icons"
 import { useReducedMotion } from "@/hooks/use-reduced-motion"
-import type { CaseStudy } from "@/lib/case-studies/types"
+import type { CaseStudy, Shot } from "@/lib/case-studies/types"
 import { useI18n } from "@/lib/i18n"
 import { localize, type Project, projectHost, type Text } from "@/lib/profile"
 import { localePaths, projectPath } from "@/lib/site"
@@ -33,6 +33,21 @@ function Part({ title, children }: { title: string; children: ReactNode }) {
       </h2>
       <div className="lg:col-span-8">{children}</div>
     </section>
+  )
+}
+
+// The desktop capture at the top of the page; on phones its `narrow` crop instead, when it has one (Next's art direction).
+function Showcase({ shot, alt }: { shot: Shot; alt: string }) {
+  const common = { alt, loading: "eager", fetchPriority: "high" } as const
+  const sizes = "(min-width: 1280px) 1010px, (min-width: 768px) 82vw, 88vw"
+  if (!shot.narrow) return <Image {...common} src={shot.src} width={shot.width} height={shot.height} sizes={sizes} className="block h-auto w-full" />
+  const { srcSet: narrow } = getImageProps({ ...common, ...shot.narrow, sizes: "88vw" }).props
+  const { props } = getImageProps({ ...common, src: shot.src, width: shot.width, height: shot.height, sizes })
+  return (
+    <picture>
+      <source media="(max-width: 639px)" srcSet={narrow} sizes="88vw" width={shot.narrow.width} height={shot.narrow.height} />
+      <img {...props} alt={alt} className="block h-auto w-full" />
+    </picture>
   )
 }
 
@@ -203,16 +218,7 @@ export function CaseStudyPage({
             {desktop ? (
               <div className="relative md:pr-[6%]">
                 <BrowserFrame address={address}>
-                  <Image
-                    src={desktop.src}
-                    alt={L(desktop.alt)}
-                    width={desktop.width}
-                    height={desktop.height}
-                    loading="eager"
-                    fetchPriority="high"
-                    sizes="(min-width: 1280px) 1010px, (min-width: 768px) 82vw, 88vw"
-                    className="block h-auto w-full"
-                  />
+                  <Showcase shot={desktop} alt={L(desktop.alt)} />
                 </BrowserFrame>
                 {mobile && (
                   <div className="case-phone absolute right-0 -bottom-12 hidden w-[21%] max-w-[17rem] md:block">
@@ -223,7 +229,7 @@ export function CaseStudyPage({
                 )}
               </div>
             ) : (
-              <p className="grid min-h-64 place-items-center text-center text-lg text-stone-600">{t("case.internal")}</p>
+              <p className="grid min-h-64 place-items-center text-center text-lg opacity-70">{t("case.internal")}</p>
             )}
           </div>
         </div>
