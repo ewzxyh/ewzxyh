@@ -18,6 +18,7 @@ import { loteriaCaseshop } from "./loteria-caseshop"
 import { lotohub } from "./lotohub"
 import { lotohubMarketplace } from "./lotohub-marketplace"
 import { marketplaceApi } from "./marketplace-api"
+import { openbot } from "./openbot"
 import { seloesgo } from "./seloesgo"
 import type { CaseStudy } from "./types"
 
@@ -27,6 +28,7 @@ const all: Record<string, CaseStudy> = Object.fromEntries(
   [
     grapnel,
     grapnelAgentes,
+    openbot,
     lotohub,
     marketplaceApi,
     lotohubMarketplace,

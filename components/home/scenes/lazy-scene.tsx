@@ -8,6 +8,7 @@ const SCENES = {
   casepay: dynamic(() => import("./casepay-scene").then((m) => m.CasePayScene), { ssr: false }),
   grapnel: dynamic(() => import("./grapnel-scene").then((m) => m.GrapnelScene), { ssr: false }),
   lotohub: dynamic(() => import("./lotohub-scene").then((m) => m.LotoHubScene), { ssr: false }),
+  openbot: dynamic(() => import("./ops-scene").then((m) => m.OpsScene), { ssr: false }),
 } satisfies Record<string, ComponentType>
 
 export type SceneName = keyof typeof SCENES

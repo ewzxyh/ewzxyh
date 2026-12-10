@@ -164,7 +164,7 @@ export const workExperience: ExperienceItem[] = [
     tags: ["productDevelopment", "softwareDevelopment", "fullStack", "nextjs", "react", "javascript", "postgresql", "restApis", "webApps", "webgl", "design", "uxDesign", "webDesign", "itConsulting"],
     logo: "/ewzxyh-icon-white.svg",
     logoBg: "#0c0a09",
-    projects: ["grapnel", "grapnel-agentes", "loteria-amazonas", "lorenzpay"],
+    projects: ["grapnel", "grapnel-agentes", "openbot", "loteria-amazonas", "lorenzpay"],
   },
   {
     company: "CasePay",
@@ -310,6 +310,20 @@ export const projects: Project[] = [
     },
     tags: ["Next.js", "MCP", "Webhooks", "Stripe"],
     url: "https://bot.grapnel.com.br",
+  },
+  {
+    // The server and the agents behind the three products. OpenBot is Nightly Labs' product; Enzo runs it.
+    id: "openbot",
+    title: { "pt-BR": "OpenBot e operação", "en-US": "OpenBot and operations" },
+    kind: { "pt-BR": "Infraestrutura e IA", "en-US": "Infrastructure and AI" },
+    context: "Ewzxyh Labs",
+    description: {
+      "pt-BR":
+        "O servidor que roda a CasePay, o LotoHub e a Grapnel: deploy a cada push, checagens agendadas, alertas no WhatsApp, backups testados e 35 agentes de IA no OpenBot, do atendimento à produção de vídeos.",
+      "en-US":
+        "The server that runs CasePay, LotoHub and Grapnel: a deploy on every push, scheduled checks, WhatsApp alerts, tested backups and 35 AI agents on OpenBot, from customer service to video production.",
+    },
+    tags: ["OpenBot", "Coolify", "Docker", "GlitchTip"],
   },
   {
     id: "lotohub",

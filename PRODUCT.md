@@ -26,7 +26,8 @@ conversation (WhatsApp, e-mail or LinkedIn).
 
 An AI Engineer, Product Engineer and Forward Deployed Engineer who founded three ecosystems in production (CasePay,
 LotoHub, Grapnel) and owns their product and engineering, not only client mockups. The home page leads with those
-three; every project links to a live product or a case study with real captures. The reasons for this positioning are
+three, then a fourth panel on the server and the OpenBot agents he runs under them (OpenBot is Nightly Labs' product:
+"runs", never "built"); every project links to a live product or a case study with real captures. The reasons for this positioning are
 in `docs/positioning-research.md`. The hero keeps "Três ecossistemas em produção. Um engenheiro." (his
 decision); everywhere else the copy states what he did and what each product does and does not repeat "alone" or
 "only engineer" (repeated, it reads as boasting).

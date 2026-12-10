@@ -2,11 +2,12 @@ import Image from "next/image"
 import type { SiteLocale } from "@/lib/site"
 import { htmlLangs, projectPath } from "@/lib/site"
 import type { TranslationKey } from "@/lib/translations"
+import { ServerCheckIcon } from "@/components/ui/icons"
 import { LazyScene } from "./scenes/lazy-scene"
 import { Action, column, SectionTitle } from "./ui"
 
 type T = (key: TranslationKey) => string
-type EcosystemId = "casepay" | "lotohub" | "grapnel"
+type EcosystemId = "casepay" | "lotohub" | "grapnel" | "openbot"
 
 // How each panel is painted: the product's own colour, and the text, chip and buttons that read on it.
 const tones = {
@@ -34,14 +35,24 @@ const tones = {
     primary: "light",
     secondary: "glass",
   },
+  paper: {
+    panel: "bg-stone-100 text-stone-950",
+    muted: "text-stone-600",
+    chip: "bg-white text-stone-950",
+    rule: "border-stone-950/10",
+    primary: "ink",
+    secondary: "soft",
+  },
 } as const
 
-// The three ecosystems. The numbers were counted in each repository (tests, migrations, commits, scheduled jobs) or
-// are printed on the product (tools, operations, languages); the labels are in lib/translations.ts.
+// The three ecosystems, then the server and agents that run them. The numbers were counted in each repository (tests,
+// migrations, commits, scheduled jobs), are printed on the product (tools, operations, languages) or were read on the
+// server on 10 Dec 2026 (agents, deploys, containers); the labels are in lib/translations.ts.
 const ecosystems: {
   id: EcosystemId
   name: string
-  url: string
+  // The live product; the operations panel has none.
+  url?: string
   tone: keyof typeof tones
   numbers: [number, number, number]
   // A second product of the same ecosystem with its own case study.
@@ -73,6 +84,13 @@ const ecosystems: {
     numbers: [19, 120, 31],
     also: { slug: "grapnel-agentes", label: "work.grapnel.agents" },
   },
+  {
+    id: "openbot",
+    name: "OpenBot",
+    tone: "paper",
+    numbers: [35, 2403, 94],
+    flip: true,
+  },
 ]
 
 // The background of the block that shows a product on its project page: the colour of its ecosystem's panel here.
@@ -81,7 +99,15 @@ export function panelOf(slug: string) {
   return item ? tones[item.tone].panel : "bg-stone-100"
 }
 
-function Logo({ id }: { id: EcosystemId }) {
+function Logo({ id, name }: { id: EcosystemId; name: string }) {
+  // OpenBot is Nightly Labs' product, not his: the panel is named for the operation, with no borrowed logo.
+  if (id === "openbot")
+    return (
+      <span className="flex items-center gap-2.5">
+        <ServerCheckIcon className="size-8" />
+        <span className="text-2xl font-semibold tracking-[-0.03em]">{name}</span>
+      </span>
+    )
   if (id === "casepay") return <Image src="/brand/casepay.svg" alt="CasePay" width={243} height={48} className="h-8 w-auto sm:h-9" />
   if (id === "lotohub") return <Image src="/brand/lotohub.svg" alt="LotoHub" width={318} height={48} className="h-7 w-auto brightness-0 invert sm:h-8" />
   return (
@@ -112,7 +138,7 @@ export function Work({ locale, t }: { locale: SiteLocale; t: T }) {
               <div className="mx-auto w-full max-w-6xl px-5 py-10 sm:px-8 sm:py-14 lg:px-10 lg:py-16">
                 <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
                   <h3 id={`${item.id}-title`} className="flex">
-                    <Logo id={item.id} />
+                    <Logo id={item.id} name={item.id === "openbot" ? t("work.openbot.name") : item.name} />
                   </h3>
                   <span className={`inline-flex h-8 items-center rounded-full px-3.5 text-sm font-medium ${tone.chip}`}>{key("role")}</span>
                 </div>
@@ -137,9 +163,11 @@ export function Work({ locale, t }: { locale: SiteLocale; t: T }) {
                           {t(item.also.label)}
                         </Action>
                       ) : null}
-                      <Action href={item.url} size="md" variant={tone.secondary} external newTab={t("projects.newTab")}>
-                        {t("work.live")}
-                      </Action>
+                      {item.url ? (
+                        <Action href={item.url} size="md" variant={tone.secondary} external newTab={t("projects.newTab")}>
+                          {t("work.live")}
+                        </Action>
+                      ) : null}
                     </div>
                   </div>
 

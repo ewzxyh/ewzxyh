@@ -1,0 +1,163 @@
+/* The deploy window stands whole on the panel and the agents card sits across its corner, so the stage clips nothing. */
+.cc-look.op .ss-stage {
+	--ss-accent: #155dfc;
+	overflow: visible;
+	background: transparent;
+	border-radius: 0;
+}
+
+.cc-look.op .op-win {
+	position: absolute;
+	top: 20px;
+	left: 20px;
+	width: 440px;
+	height: 372px;
+}
+
+.cc-look.op .op-list {
+	display: flex;
+	flex-direction: column;
+	padding: 6px 8px 6px 13.5px;
+}
+
+.cc-look.op .op-row {
+	column-gap: 14px;
+}
+
+/* Each step is a command: the site's mono face, faint until it runs. */
+.cc-look.op .op-cmd {
+	color: var(--ss-text-faint);
+	font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+	font-size: 14px;
+	font-weight: 500;
+	letter-spacing: -0.02em;
+	transition: color 0.3s ease;
+}
+
+.cc-look.op .op-row:not([data-state="idle"]) .op-cmd {
+	color: var(--ss-text-strong);
+}
+
+/* One step: a hollow ring that spins while it runs and fills green with a check when it passes. */
+.cc-look.op .op-step {
+	display: grid;
+	place-items: center;
+	width: 28px;
+	height: 28px;
+	border: 2px solid var(--ss-line);
+	border-radius: 8px;
+	color: transparent;
+	transition:
+		background-color 0.3s ease,
+		border-color 0.3s ease,
+		color 0.2s ease;
+}
+
+.cc-look.op .op-row[data-state="running"] .op-step {
+	border-color: var(--ss-accent);
+	border-radius: 999px;
+	border-right-color: transparent;
+	animation: op-spin 0.7s linear infinite;
+}
+
+.cc-look.op .op-row[data-state="done"] .op-step {
+	border-color: #16a34a;
+	background: #16a34a;
+	color: #fff;
+}
+
+@keyframes op-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+.cc-look.op .op-agents {
+	position: absolute;
+	right: 20px;
+	bottom: 20px;
+	width: 272px;
+	padding: 14px 16px 8px;
+}
+
+.cc-look.op .op-agents-head {
+	padding-bottom: 10px;
+	border-bottom: 1px solid var(--ss-line);
+	color: var(--ss-text-strong);
+	font-size: 14px;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+}
+
+.cc-look.op .op-groups {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.cc-look.op .op-groups li {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	height: 40px;
+	font-size: 14px;
+}
+
+.cc-look.op .op-groups li + li {
+	border-top: 1px solid var(--ss-line);
+}
+
+/* The agents are up: a steady green dot, no blinking. */
+.cc-look.op .op-dot {
+	flex: none;
+	width: 8px;
+	height: 8px;
+	border-radius: 999px;
+	background: #16a34a;
+}
+
+.cc-look.op .op-name {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	color: var(--ss-text-strong);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.cc-look.op .op-count {
+	color: var(--ss-text);
+	font-variant-numeric: tabular-nums;
+	font-weight: 600;
+}
+
+.cc-look.op .ss-stage[data-layout="compact"] .op-win {
+	top: 12px;
+	left: 12px;
+	width: 310px;
+	height: 276px;
+}
+
+/* On a phone the card is shorter, so it sits below the third command instead of over it. */
+.cc-look.op .ss-stage[data-layout="compact"] .op-agents {
+	right: 12px;
+	bottom: 12px;
+	width: 232px;
+	padding: 10px 14px 4px;
+}
+
+.cc-look.op .ss-stage[data-layout="compact"] .op-agents-head {
+	padding-bottom: 8px;
+	font-size: 13px;
+}
+
+.cc-look.op .ss-stage[data-layout="compact"] .op-groups li {
+	height: 32px;
+	font-size: 13px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cc-look.op .op-row[data-state="running"] .op-step {
+		animation: none;
+	}
+}
