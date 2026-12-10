@@ -5,42 +5,41 @@ import { Flip } from "gsap/dist/Flip"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import Image from "next/image"
 import { useEffect, useRef } from "react"
+import { useReducedMotion } from "@/hooks/use-reduced-motion"
 import { useI18n } from "@/lib/i18n"
+import { onIdle } from "@/lib/idle"
+import { useLoading } from "./loading-context"
 import { ScrollFillLogo } from "./scroll-fill-logo"
 
 gsap.registerPlugin(ScrollTrigger, Flip)
 
-// Digital art pieces around the logo tile (index 2). The files are already grayscale: a CSS filter on images that the
-// Flip resizes every scroll frame cost long frames on desktop. `position` is the vertical focus (0% = top).
-const localImagesByLocale = {
-  "pt-BR": [
-    { src: "/gallery/ewzxyh (1).webp", alt: "Arte digital: cavaleiro com uma cruz diante de um incêndio", position: "45%" },
-    { src: "/gallery/ewzxyh (3).webp", alt: "Arte digital: husky sorrindo entre formas 3D", position: "45%" },
-    { src: "", alt: "", position: "center" },
-    { src: "/gallery/ewzxyh (6).webp", alt: "Arte digital: chaveiro cheio de miniaturas", position: "72%" },
-    { src: "/gallery/ewzxyh (5).webp", alt: "Arte digital: símbolos ligados por trilhas de circuito", position: "center" },
-    { src: "/gallery/ewzxyh (4).webp", alt: "Arte digital: figura com chifres segurando um buraco negro", position: "center" },
-    { src: "/gallery/ewzxyh (8).webp", alt: "Arte digital: rosto cromado diante de um sol, como capa de álbum", position: "88%" },
-    { src: "/gallery/ewzxyh (2).webp", alt: "Arte digital: figura cromada entre formas 3D", position: "28%" },
-  ],
-  "en-US": [
-    { src: "/gallery/ewzxyh (1).webp", alt: "Digital art: a knight holding a cross in front of a fire", position: "45%" },
-    { src: "/gallery/ewzxyh (3).webp", alt: "Digital art: a smiling husky among 3D shapes", position: "45%" },
-    { src: "", alt: "", position: "center" },
-    { src: "/gallery/ewzxyh (6).webp", alt: "Digital art: a keychain full of trinkets", position: "72%" },
-    { src: "/gallery/ewzxyh (5).webp", alt: "Digital art: symbols joined by circuit traces", position: "center" },
-    { src: "/gallery/ewzxyh (4).webp", alt: "Digital art: a horned figure holding a black hole", position: "center" },
-    { src: "/gallery/ewzxyh (8).webp", alt: "Digital art: a chrome face before a sun, like an album cover", position: "88%" },
-    { src: "/gallery/ewzxyh (2).webp", alt: "Digital art: a chrome figure among 3D shapes", position: "28%" },
-  ],
-} as const
+// Digital art pieces around the logo tile. The files are already grayscale: a CSS filter on images that the Flip
+// resizes every scroll frame cost long frames on desktop. `position` is the vertical focus (0% = top); `alt` is the
+// message that describes the piece.
+const tiles = [
+  { src: "/gallery/ewzxyh (1).webp", alt: "gallery.knight", position: "45%" },
+  { src: "/gallery/ewzxyh (3).webp", alt: "gallery.husky", position: "45%" },
+  "logo",
+  { src: "/gallery/ewzxyh (6).webp", alt: "gallery.keychain", position: "72%" },
+  { src: "/gallery/ewzxyh (5).webp", alt: "gallery.circuits", position: "center" },
+  { src: "/gallery/ewzxyh (4).webp", alt: "gallery.horned", position: "center" },
+  { src: "/gallery/ewzxyh (8).webp", alt: "gallery.album", position: "88%" },
+  { src: "/gallery/ewzxyh (2).webp", alt: "gallery.chrome", position: "28%" },
+] as const
 
 export function BentoGallery() {
-  const { locale } = useI18n()
-  const wrapRef = useRef<HTMLDivElement>(null)
+  const { t } = useI18n()
+  const reducedMotion = useReducedMotion()
+  const { isLoadingComplete } = useLoading()
+  const pinRef = useRef<HTMLDivElement>(null)
   const galleryRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
+    // Blowing the grid up with the scroll is motion the visitor can opt out of: the grid stays still. The grid is far
+    // below the first screen, so its setup (Flip measures every tile) waits for the loader to finish and the main
+    // thread to be free; the page already has its final height (.bento-pin in globals.css).
+    if (reducedMotion || !isLoadingComplete) return
+
     let flipCtx: gsap.Context | null = null
 
     function createFlipAnimation() {
@@ -70,11 +69,10 @@ export function BentoGallery() {
 
         const tl = gsap.timeline({
           scrollTrigger: {
-            trigger: galleryElement,
-            start: "center center",
-            end: "+=100%",
+            trigger: pinRef.current,
+            start: "top top",
+            end: "bottom bottom",
             scrub: true,
-            pin: wrapRef.current,
           },
         })
 
@@ -84,7 +82,7 @@ export function BentoGallery() {
       })
     }
 
-    createFlipAnimation()
+    const cancelIdle = onIdle(createFlipAnimation)
 
     // The final Flip state depends on the viewport size, so rebuild it when the size really changes.
     // Touch browsers fire resize while the URL bar collapses (height only): the layout is still valid.
@@ -109,34 +107,37 @@ export function BentoGallery() {
     window.addEventListener("resize", handleResize)
 
     return () => {
+      cancelIdle()
       window.clearTimeout(resizeTimeout)
       window.removeEventListener("resize", handleResize)
       flipCtx?.revert()
     }
-  }, [])
+  }, [reducedMotion, isLoadingComplete])
 
   return (
-    <div ref={wrapRef} className="bento-wrap relative z-[60] bg-background">
-      <div ref={galleryRef} className="bento-gallery">
-        {localImagesByLocale[locale].map((image, index) => (
-          <div key={image.src || "particles"} className="bento-item">
-            {index === 2 ? (
-              // The logo draws itself as the tile grows to fill the screen.
-              <div className="flex size-full items-center justify-center bg-card text-foreground">
-                <ScrollFillLogo />
-              </div>
-            ) : (
-              <Image
-                src={image.src}
-                alt={image.alt}
-                fill
-                sizes="(max-width: 768px) 70vw, 45vw"
-                className="object-cover"
-                style={{ objectPosition: `center ${image.position}` }}
-              />
-            )}
-          </div>
-        ))}
+    <div ref={pinRef} className="bento-pin">
+      <div className="bento-wrap bg-white">
+        <div ref={galleryRef} className="bento-gallery">
+          {tiles.map((tile) => (
+            <div key={tile === "logo" ? tile : tile.src} className="bento-item">
+              {tile === "logo" ? (
+                // The logo draws itself as the tile grows to fill the screen.
+                <div className="flex size-full items-center justify-center bg-card text-foreground">
+                  <ScrollFillLogo />
+                </div>
+              ) : (
+                <Image
+                  src={tile.src}
+                  alt={t(tile.alt)}
+                  fill
+                  sizes="(max-width: 768px) 70vw, 45vw"
+                  className="object-cover"
+                  style={{ objectPosition: `center ${tile.position}` }}
+                />
+              )}
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   )

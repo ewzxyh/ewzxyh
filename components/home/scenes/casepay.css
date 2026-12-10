@@ -1,0 +1,153 @@
+/* The window stands whole on the panel and the charge card sits across its corner, so the stage clips nothing. */
+.cc-look.cy .ss-stage {
+	overflow: visible;
+	background: transparent;
+	border-radius: 0;
+}
+
+.cc-look.cy .cy-win {
+	position: absolute;
+	top: 20px;
+	left: 20px;
+	width: 440px;
+	height: 372px;
+}
+
+.cc-look.cy .cy-list {
+	display: flex;
+	flex-direction: column;
+	padding: 6px 8px 6px 13.5px;
+}
+
+
+.cc-look.cy .cy-row {
+	column-gap: 16px;
+}
+
+.cc-look.cy .cy-amount {
+	color: #2d7a06;
+	font-size: 14px;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+
+
+.cc-look.cy .cy-charge {
+	position: absolute;
+	right: 20px;
+	bottom: 20px;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	width: 300px;
+	padding: 12px 14px 12px 12px;
+	transition: box-shadow 0.4s ease;
+}
+
+.cc-look.cy .cy-charge[data-paid] {
+	
+	box-shadow:
+		0 0 0 1.5px #58c411, 0 1px 1px -0.5px rgb(45 122 6 / 0.1),
+		0 3px 3px -1.5px rgb(45 122 6 / 0.08), 0 6px 6px -3px rgb(45 122 6 / 0.08),
+		0 12px 12px -6px rgb(45 122 6 / 0.07), 0 24px 24px -12px rgb(45 122 6 / 0.07),
+		0 48px 48px -24px rgb(45 122 6 / 0.06);
+}
+
+.cc-look.cy .cy-qr {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 40px;
+	height: 40px;
+	border-radius: 12px;
+	background: #0d1e1f;
+	color: #fff;
+}
+
+.cc-look.cy .cy-charge-text {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.cc-look.cy .cy-charge-label {
+	color: var(--ss-text);
+	font-size: 12.5px;
+	font-weight: 500;
+}
+
+.cc-look.cy .cy-charge-amount {
+	color: var(--ss-text-strong);
+	font-size: 18px;
+	font-weight: 600;
+	letter-spacing: -0.02em;
+	font-variant-numeric: tabular-nums;
+}
+
+.cc-look.cy .cy-status {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	height: 24px;
+	padding: 0 10px;
+	border-radius: 999px;
+	background: #fef3c7;
+	color: #92400e;
+	font-size: 12px;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+
+.cc-look.cy .cy-status[data-paid] {
+	background: #e3f6d5;
+	color: #2d7a06;
+}
+
+/* "Customer notified" under the new sale: it fades in a beat after the row lands. */
+.cc-look.cy .cy-told {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	color: #2d7a06;
+	font-size: 12px;
+	font-weight: 500;
+	white-space: nowrap;
+	opacity: 0;
+	transform: translateY(3px);
+	transition:
+		opacity 0.3s ease,
+		transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.cc-look.cy .cy-told[data-on] {
+	opacity: 1;
+	transform: none;
+}
+
+.cc-look.cy .cy-told svg {
+	width: 13px;
+	height: 13px;
+}
+
+
+.cc-look.cy .ss-stage[data-layout="compact"] .cy-win {
+	top: 12px;
+	left: 12px;
+	width: 310px;
+	height: 276px;
+}
+
+.cc-look.cy .ss-stage[data-layout="compact"] .cy-charge {
+	right: 12px;
+	bottom: 12px;
+	width: 280px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cc-look.cy .cy-told,
+	.cc-look.cy .cy-charge {
+		transition: none;
+	}
+}

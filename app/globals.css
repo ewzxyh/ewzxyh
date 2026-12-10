@@ -10,6 +10,12 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-jetbrains-mono);
   --font-mono: var(--font-jetbrains-mono);
+  /* The home page: Onest, then the system face for Chinese and Japanese. */
+  --font-house: var(--font-onest), ui-sans-serif, system-ui, "PingFang SC", "Hiragino Sans", "Microsoft YaHei", "Yu Gothic UI", sans-serif;
+  --shadow-chip: var(--elev-chip);
+  --shadow-raised: var(--elev-raised);
+  --shadow-float: var(--elev-float);
+  --shadow-press: var(--elev-press);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -52,11 +58,6 @@
 }
 
 :root {
-  /* Where the two fixed guide lines sit (main::before/::after) and the padding of every section. */
-  --gutter: clamp(1.25rem, 3vw, 4rem);
-  /* Inner margin of content that is not inside a bordered box, so text never touches the guide lines. */
-  --inset: clamp(1.25rem, 2.4vw, 2.5rem);
-
   --background: oklch(0.970 0.001 106);
   --foreground: oklch(0.216 0.006 56);
   --card: oklch(0.923 0.003 49);
@@ -190,30 +191,16 @@ html.lenis body {
   pointer-events: none;
 }
 
-/* Hero name flicker */
-@keyframes flicker {
-  0%, 100% { opacity: 1; }
-  92% { opacity: 1; }
-  93% { opacity: 0.8; }
-  94% { opacity: 1; }
-  96% { opacity: 0.9; }
-  97% { opacity: 1; }
-}
-
-.animate-flicker {
-  animation: flicker 4s linear infinite;
-}
-
-/* Animations that loop forever (status dots, the blinking cursor, the hero name flicker) stand still when motion is
+/* Animations that loop forever (status dots, the blinking cursor) stand still when motion is
    reduced: by the system setting until the visitor chooses otherwise, or by the pause button in the header
    (html[data-motion], see lib/motion.ts). WCAG 2.2.2 and 2.3.3. */
 @media (prefers-reduced-motion: reduce) {
-  html:not([data-motion="full"]) :is(.animate-ping, .animate-pulse, .animate-flicker) {
+  html:not([data-motion="full"]) :is(.animate-ping, .animate-pulse) {
     animation: none;
   }
 }
 
-html[data-motion="reduce"] :is(.animate-ping, .animate-pulse, .animate-flicker) {
+html[data-motion="reduce"] :is(.animate-ping, .animate-pulse) {
   animation: none;
 }
 
@@ -244,38 +231,162 @@ html[data-motion="reduce"] :is(.animate-ping, .animate-pulse, .animate-flicker) 
   }
 }
 
-/* Hero name: sized from the width of its container so it always fits exactly (no JS, no stretched glyphs).
-   The ratios are the advance widths, in em, of the AtAmiga face: "YOSHIDA" 5.196, "ENZO YOSHIDA" 8.536. */
-.hero-name-fit {
-  container-type: inline-size;
+/* ---------- The "house" look of every page (shared with casepay.com.br, lotohub.com.br and the Case site) ----------
+   White page, Onest, rounded panels and soft stacked shadows instead of hairlines. The loader and the art grid keep
+   the square mono look above. */
+:root {
+  --elev-chip:
+    0 0 0 1px rgb(12 10 9 / 0.05), 0 1px 1px -0.5px rgb(12 10 9 / 0.05), 0 2px 2px -1px rgb(12 10 9 / 0.04),
+    0 4px 4px -2px rgb(12 10 9 / 0.03);
+  --elev-raised:
+    0 0 0 1px rgb(12 10 9 / 0.05), 0 1px 1px -0.5px rgb(12 10 9 / 0.04), 0 3px 3px -1.5px rgb(12 10 9 / 0.035),
+    0 6px 6px -3px rgb(12 10 9 / 0.03), 0 12px 12px -6px rgb(12 10 9 / 0.03), 0 24px 24px -12px rgb(12 10 9 / 0.03);
+  --elev-float:
+    0 0 0 1px rgb(12 10 9 / 0.05), 0 1px 1px -0.5px rgb(12 10 9 / 0.05), 0 3px 3px -1.5px rgb(12 10 9 / 0.04),
+    0 6px 6px -3px rgb(12 10 9 / 0.04), 0 12px 12px -6px rgb(12 10 9 / 0.035), 0 24px 24px -12px rgb(12 10 9 / 0.035),
+    0 48px 48px -24px rgb(12 10 9 / 0.03);
+  --elev-press:
+    inset 0 1px 0 rgb(255 255 255 / 0.1), 0 1px 1px -0.5px rgb(12 10 9 / 0.2), 0 3px 3px -1.5px rgb(12 10 9 / 0.12),
+    0 6px 6px -3px rgb(12 10 9 / 0.08), 0 12px 12px -6px rgb(12 10 9 / 0.06);
 }
 
-.hero-name {
-  font-size: calc(100cqw / 5.3);
+.house {
+  /* Tailwind's rounded-* utilities are built on --radius, which is 0 outside the house look. */
+  --radius: 0.5rem;
+  background: #fff;
+  color: var(--color-stone-950);
+  font-family: var(--font-house);
 }
 
-@media (min-width: 768px) {
-  .hero-name {
-    font-size: min(calc(100cqw / 8.62), 27svh);
+/* Tight display tracking is drawn for Latin letters; Chinese and Japanese headings keep their natural spacing and
+   break between phrases, not inside them. */
+.house :is(h1, h2, h3):is(:lang(zh), :lang(ja)) {
+  letter-spacing: 0;
+  line-height: 1.18;
+  word-break: auto-phrase;
+  /* A phrase wider than a narrow phone still breaks, instead of pushing its panel wider. */
+  overflow-wrap: anywhere;
+}
+
+/* A button label that has to wrap in Japanese breaks between phrases, not inside a word. */
+.house a:lang(ja) {
+  word-break: auto-phrase;
+}
+
+/* Entrance of the opening block: it starts when the loader begins to wipe away (data-revealed, see home-shell.tsx),
+   one soft rise per block, staggered with --d. Until then the loader covers the page. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
   }
 }
 
-/* Featured projects: full-width cards that stick below the header and stack (components/portfolio/projects.tsx keeps
-   STACK_TOP_REM in sync with these values). */
-.project-stack {
-  --stack-top: 4.75rem;
+.house[data-revealed] .rise {
+  animation: rise 700ms var(--ease-ui) both;
+  animation-delay: var(--d, 0ms);
 }
 
-@media (min-width: 768px) {
-  .project-stack {
-    --stack-top: 6rem;
-  }
+/* The hero reel: the screens are the facets of a cylinder seen from inside. --r is its radius and the camera sits
+   --k radii behind the axis, so the screen in front is drawn at its real size and the ones at the sides grow taller.
+   Sizes follow the box around it (cqw), which is the container. It has no panel: the sides fade into the page. */
+.reel {
+  --n: 10;
+  --r: 96cqw;
+  --k: 0.25;
+  --w: calc(2 * var(--r) * tan(180deg / var(--n)));
+  --h: calc(var(--w) * 0.625);
+  --fade: 8%;
+  display: grid;
+  place-items: center;
+  /* the tallest screen in view */
+  height: calc(var(--h) * 1.12);
+  overflow: hidden;
+  perspective: calc(var(--r) * (1 + var(--k)));
+  mask-image: linear-gradient(to right, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
 }
 
-/* Bento Gallery */
-.bento-wrap {
+.reel-axis,
+.reel ul {
   position: relative;
-  z-index: 1;
+  width: var(--w);
+  height: var(--h);
+  transform-style: preserve-3d;
+}
+
+.reel-axis {
+  transform: translateZ(var(--r));
+}
+
+.reel li {
+  position: absolute;
+  inset: 0;
+  padding-inline: max(3px, 0.4cqw);
+  transform: rotateY(calc(var(--i) * -360deg / var(--n))) translateZ(calc(var(--r) * -1));
+}
+
+/* A hairline keeps a white screen apart from the white page. */
+.reel img {
+  outline: 1px solid rgb(12 10 9 / 0.08);
+  outline-offset: -1px;
+}
+
+@container (min-width: 40rem) {
+  .reel {
+    --r: 68cqw;
+    --fade: 11%;
+    height: calc(var(--h) * 1.2);
+  }
+}
+
+/* Wide boxes: three whole screens, the two at the sides fading out before the edges. */
+@container (min-width: 64rem) {
+  .reel {
+    --r: 46cqw;
+    --k: 0.6;
+    --fade: 14%;
+    height: calc(var(--h) * 1.35);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion="full"]) .house .rise {
+    animation: none;
+  }
+}
+
+html[data-motion="reduce"] .house .rise {
+  animation: none;
+}
+
+/* The art grid before the contact panel (components/portfolio/bento-gallery.tsx): eight tiles fill the screen, and the
+   scroll blows the grid up until the logo tile covers it (.bento-final is the layout the Flip animates to). */
+/* The grid sticks to the screen while the page scrolls through this box; the second screen of height is the scroll
+   that blows the grid up. It is CSS, not a GSAP pin: the page has its final height from the first paint, so the
+   animation can be set up after the loader. With motion reduced there is nothing to scroll through. */
+.bento-pin {
+  height: 200vh;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion="full"]) .bento-pin {
+    height: auto;
+  }
+}
+
+html[data-motion="reduce"] .bento-pin {
+  height: auto;
+}
+
+@media (scripting: none) {
+  .bento-pin {
+    height: auto;
+  }
+}
+
+.bento-wrap {
+  position: sticky;
+  top: 0;
   width: 100%;
   height: 100vh;
   display: flex;
@@ -312,13 +423,6 @@ html[data-motion="reduce"] :is(.animate-ping, .animate-pulse, .animate-flicker) 
   backface-visibility: hidden;
 }
 
-.bento-item img {
-  object-fit: cover;
-  object-position: center;
-  width: 100%;
-  height: 100%;
-}
-
 .bento-gallery .bento-item:nth-child(1) { grid-area: 1 / 1 / 3 / 2; }
 .bento-gallery .bento-item:nth-child(2) { grid-area: 1 / 2 / 2 / 3; }
 .bento-gallery .bento-item:nth-child(3) { grid-area: 2 / 2 / 4 / 3; }
@@ -327,13 +431,6 @@ html[data-motion="reduce"] :is(.animate-ping, .animate-pulse, .animate-flicker) 
 .bento-gallery .bento-item:nth-child(6) { grid-area: 3 / 3 / 5 / 4; }
 .bento-gallery .bento-item:nth-child(7) { grid-area: 4 / 1 / 5 / 2; }
 .bento-gallery .bento-item:nth-child(8) { grid-area: 4 / 2 / 5 / 3; }
-
-@media (max-width: 768px) {
-  .bento-gallery {
-    grid-template-columns: repeat(3, calc(100vw / 3 - 0.34vh));
-    grid-template-rows: repeat(4, calc(25vh - 0.5vh));
-  }
-}
 
 @media (max-width: 480px) {
   .bento-gallery {

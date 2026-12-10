@@ -1,0 +1,172 @@
+.cc-look.lh .ss-stage {
+	--ss-accent: #0011e7;
+	--ss-accent-2: #3d63ff;
+	background: transparent;
+	border-radius: 0;
+	/* The phone runs past the stage and fades out at its foot, over the placeholder rows. */
+	mask-image: linear-gradient(to bottom, #000 80%, transparent);
+}
+
+.cc-look.lh .lh-phone {
+	position: absolute;
+	top: 16px;
+	left: 40px;
+	box-shadow:
+		0 1px 1px -0.5px rgb(0 6 90 / 0.18), 0 3px 3px -1.5px rgb(0 6 90 / 0.14),
+		0 8px 8px -4px rgb(0 6 90 / 0.12), 0 16px 16px -8px rgb(0 6 90 / 0.12),
+		0 32px 32px -16px rgb(0 6 90 / 0.12), 0 64px 64px -32px rgb(0 6 90 / 0.12);
+}
+
+/* The retailer's panel on the phone, drawn in the phone's own points (402 wide). */
+.cc-look.lh .lh-app {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	padding: 6px 16px 0;
+}
+
+.cc-look.lh .lh-top {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	height: 40px;
+}
+
+.cc-look.lh .lh-mark {
+	width: 28px;
+	height: 28px;
+}
+
+.cc-look.lh .lh-card {
+	border-radius: 20px;
+	background: #fff;
+	box-shadow: var(--elev-raised);
+}
+
+.cc-look.lh .lh-photo {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	padding: 14px 16px 14px 14px;
+}
+
+/* The photographed ticket: a slip of paper with its printed lines. */
+.cc-look.lh .lh-ticket {
+	display: flex;
+	flex: none;
+	flex-direction: column;
+	gap: 6px;
+	width: 58px;
+	height: 72px;
+	padding: 10px 9px;
+	border-radius: 8px;
+	background: #fef3c7;
+	transform: rotate(-4deg);
+}
+
+.cc-look.lh .lh-photo-text {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 8px;
+	min-width: 0;
+}
+
+.cc-look.lh .lh-label {
+	color: var(--ss-text-strong);
+	font-size: 17px;
+	font-weight: 600;
+	letter-spacing: -0.02em;
+	white-space: nowrap;
+}
+
+.cc-look.lh .lh-reading {
+	color: var(--ss-text);
+	font-size: 14px;
+	font-weight: 500;
+	white-space: nowrap;
+}
+
+.cc-look.lh .lh-pool {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	padding: 16px;
+}
+
+.cc-look.lh .lh-pool-head {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 12px;
+}
+
+.cc-look.lh .lh-pool-name {
+	overflow: hidden;
+	color: var(--ss-text-strong);
+	font-size: 19px;
+	font-weight: 600;
+	letter-spacing: -0.02em;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.cc-look.lh .lh-quotas {
+	flex: none;
+	color: var(--ss-text);
+	font-size: 14px;
+	font-weight: 500;
+	white-space: nowrap;
+}
+
+.cc-look.lh .lh-balls {
+	display: flex;
+	gap: 8px;
+}
+
+.cc-look.lh .lh-balls span {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 40px;
+	height: 40px;
+	border-radius: 999px;
+	background: #e9edff;
+	color: #0024c4;
+	font-size: 15px;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+
+/* The one action of the scene, at a phone's touch size; it presses in, then turns green when the pool is live. */
+.cc-look.lh .lh-publish {
+	--ss-button-height: 48px;
+	--ss-button-icon: 18px;
+	justify-content: center;
+	width: 100%;
+	border-radius: 12px;
+	font-size: 16px;
+	font-weight: 600;
+	transition:
+		background-color 0.35s ease,
+		transform 0.16s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.cc-look.lh .lh-publish[data-press] {
+	transform: scale(0.96);
+}
+
+.cc-look.lh .lh-publish[data-live] {
+	background: #16a34a;
+}
+
+.cc-look.lh .ss-stage[data-layout="compact"] .lh-phone {
+	top: 12px;
+	left: 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cc-look.lh .lh-publish {
+		transition: none;
+	}
+}

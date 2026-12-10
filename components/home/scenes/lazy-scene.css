@@ -1,0 +1,32 @@
+/* The slot holds the scene's size before it mounts, so nothing shifts when it arrives. */
+.cc-scene-slot {
+	width: 100%;
+	margin: 0 auto;
+}
+
+.cc-scene-slot[data-scene="casepay"],
+.cc-scene-slot[data-scene="grapnel"] {
+	max-width: 520px;
+	aspect-ratio: 358 / 330;
+}
+
+.cc-scene-slot[data-scene="grapnel"] {
+	aspect-ratio: 358 / 384;
+}
+
+.cc-scene-slot[data-scene="lotohub"] {
+	max-width: 420px;
+	aspect-ratio: 358 / 410;
+}
+
+/* The scenes switch to their wide design when the slot is 400px wide: a 464px viewport, with the panel's padding. */
+@media (min-width: 464px) {
+	.cc-scene-slot[data-scene="casepay"],
+	.cc-scene-slot[data-scene="grapnel"] {
+		aspect-ratio: 520 / 440;
+	}
+
+	.cc-scene-slot[data-scene="lotohub"] {
+		aspect-ratio: 420 / 460;
+	}
+}

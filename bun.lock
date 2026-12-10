@@ -17,7 +17,6 @@
         "next": "16.5.1",
         "react": "^19.3.1",
         "react-dom": "^19.3.1",
-        "react-icons": "^5.7.0",
         "react-useanimations": "^2.10.0",
         "shadcn": "^4.24.1",
         "tailwind-merge": "^3.7.3",
@@ -700,8 +699,6 @@
     "react": ["react@19.3.1", "", {}, "sha512-QNhWdt7nrgVWWQG58QuGsAR3jv3Hbe4mb4vz7w2csnHavciZJgda1CPNaldF6eVxv90ud3jUXpKlHL69gO38yw=="],
 
     "react-dom": ["react-dom@19.3.1", "", { "dependencies": { "scheduler": "^0.28.0" }, "peerDependencies": { "react": "^19.3.1" } }, "sha512-Y0bARz53lhEC1NMCASs0/j+faB/zqt3R8hpvg1e8+61ZVJ4UL0UdC4cBbXfZMcIuhrfgeILTLe+ZeBCavQPtKQ=="],
-
-    "react-icons": ["react-icons@5.7.0", "", { "peerDependencies": { "react": "*" } }, "sha512-LBLy340Rzqy6+/yVhZKT3B/QpP1BZaesGqasf09HPOBzRarcDIFH0WwXlXQfE7q7ipxK4MSiC5DIBWURCny6fw=="],
 
     "react-useanimations": ["react-useanimations@2.10.0", "", { "dependencies": { "lottie-web": "^5.5.7" }, "peerDependencies": { "react": ">=16", "react-dom": ">=16" } }, "sha512-MzGNv8vkvb6qEvMBCj+O6nUloUHSJRubMAH3uE7J4M+pjt5ud5xDaXBrQgv5GbvBg29XzviKWHTfvvkofDEu+Q=="],
 

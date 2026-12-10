@@ -32,6 +32,8 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
       gestureOrientation: "vertical",
       smoothWheel: true,
       touchMultiplier: 2,
+      // Links to a section of the same page (the home menu) glide there and stop below the header (scroll-padding-top in globals.css).
+      anchors: true,
     })
     // The page must not scroll underneath the loader; it is released when the loader is gone (or right away when
     // smooth scrolling comes back after a pause).

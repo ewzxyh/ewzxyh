@@ -1,20 +1,16 @@
 import type { ReactNode } from "react"
 
-// A minimal browser window around a screenshot: three dots and the address, in the site's hairline style.
+// A minimal browser window around a screenshot: three dots and the address, in the house look (rounded, soft shadow).
 export function BrowserFrame({ address, children, className = "" }: { address?: string; children: ReactNode; className?: string }) {
   return (
-    <div className={`overflow-hidden border border-border bg-card ${className}`}>
-      <div aria-hidden="true" className="flex items-center gap-3 border-b border-border px-3 py-2 sm:px-4 sm:py-2.5">
+    <div className={`overflow-hidden rounded-2xl bg-white shadow-float ${className}`}>
+      <div aria-hidden="true" className="flex items-center gap-3 border-b border-stone-200 px-3 py-2 sm:px-4 sm:py-2.5">
         <span className="flex shrink-0 gap-1.5">
-          <span className="size-2 rounded-full bg-foreground/20 sm:size-2.5" />
-          <span className="size-2 rounded-full bg-foreground/20 sm:size-2.5" />
-          <span className="size-2 rounded-full bg-foreground/20 sm:size-2.5" />
+          <span className="size-2 rounded-full bg-stone-300 sm:size-2.5" />
+          <span className="size-2 rounded-full bg-stone-300 sm:size-2.5" />
+          <span className="size-2 rounded-full bg-stone-300 sm:size-2.5" />
         </span>
-        {address && (
-          <span className="min-w-0 flex-1 truncate bg-background/70 px-2 py-0.5 text-center font-mono text-xs text-muted-foreground">
-            {address}
-          </span>
-        )}
+        {address && <span className="min-w-0 flex-1 truncate rounded-full bg-stone-100 px-3 py-0.5 text-center text-xs text-stone-500">{address}</span>}
         <span className="hidden w-[3.25rem] shrink-0 sm:block" />
       </div>
       {children}
@@ -33,8 +29,7 @@ const PHONE_BUTTONS = [
 ] as const
 
 // A line drawing of a current iPhone around the mobile capture: a thin frame, the black screen border, the Dynamic
-// Island and the side buttons. Lines follow the text color, so it works on both themes; radii are percentages so the
-// shape holds at any width.
+// Island and the side buttons. Radii are percentages so the shape holds at any width.
 export function PhoneFrame({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
     <div className={`relative ${className}`}>
@@ -44,14 +39,14 @@ export function PhoneFrame({ children, className = "" }: { children: ReactNode; 
           key={`${button.side}-${button.top}`}
           aria-hidden="true"
           style={{ top: button.top, height: button.height }}
-          className={`absolute w-[3px] border border-foreground/55 bg-background ${
+          className={`absolute w-[3px] border border-stone-950/55 bg-white ${
             button.side === "left" ? "-left-[2px] rounded-l-[2px] border-r-0" : "-right-[2px] rounded-r-[2px] border-l-0"
           }`}
         />
       ))}
       {/* ai-design-check-ignore-next-line radius-scale -- iPhone corner geometry, in percent so it holds at any width */}
       {/* ai-design-check-ignore-next-line no-heavy-card-shadow -- a device lifted off the card, not a card */}
-      <div className="relative rounded-[13%/6.2%] border border-foreground/55 bg-background p-[1.6%] shadow-xl shadow-black/15">
+      <div className="relative rounded-[13%/6.2%] border border-stone-950/55 bg-white p-[1.6%] shadow-xl shadow-black/15">
         {/* ai-design-check-ignore-next-line radius-scale -- the screen corner follows the body corner minus the bezel */}
         <div className="relative overflow-hidden rounded-[11.5%/5.4%] border-[3px] border-neutral-950 bg-neutral-950">
           {/* The status bar above the page (the captures are the page alone), with the Dynamic Island in it. Padding

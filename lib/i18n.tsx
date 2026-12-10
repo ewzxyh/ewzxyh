@@ -1,14 +1,14 @@
 "use client"
 
 import { usePathname } from "next/navigation"
-import { createContext, use, useEffect, useState, type ReactNode } from "react"
+import { createContext, use, useEffect, type ReactNode } from "react"
 import { useMounted } from "@/hooks/use-mounted"
-import { htmlLangs, isHomePath, pageTitle, pathInLocale } from "./site"
-import { translations, type Locale, type TranslationKey } from "./translations"
+import { htmlLangs, localeFromPath, locales } from "./site"
+import type { Locale, Messages, TranslationKey } from "./translations"
 
 export type { Locale, TranslationKey }
 
-// Written only when the visitor presses the language button; proxy.ts reads it to decide where "/" should open.
+// Written only when the visitor picks a language in the menu; proxy.ts reads it to decide where "/" should open.
 const LOCALE_COOKIE = "locale-choice"
 const DAY_MS = 24 * 60 * 60 * 1000
 
@@ -45,87 +45,58 @@ function setCookie(name: string, value: string, days: number) {
   document.cookie = `${name}=${value}; expires=${expires}; path=/; SameSite=Lax`
 }
 
-function storedLocale(): Locale | null {
-  const value = getCookie(LOCALE_COOKIE)
-  return value === "pt-BR" || value === "en-US" ? value : null
+// Called by the language links: every language is its own server-rendered page, so switching is a normal navigation
+// and the choice only has to be remembered for the next visit to "/".
+export function rememberLocale(locale: Locale) {
+  setCookie(LOCALE_COOKIE, locale, 365)
 }
 
-// Both language versions of a page render the same tree (the home pages, each project page), so switching language
-// does not navigate: it swaps the text and rewrites the address bar, which keeps the page, the animations and the
-// scroll position. A reload or a shared link then opens the language that was on screen (each language has its own
-// server-rendered page). Pages without a counterpart (the 404) keep their address. Project pages update their own
-// title (see components/portfolio/case-study).
-function showLanguageInAddressBar(locale: Locale) {
-  const { pathname, search, hash } = window.location
-  const target = pathInLocale(pathname, locale)
-  if (!target || pathname === target) return
-  window.history.replaceState(null, "", `${target}${search}${hash}`)
-  if (isHomePath(pathname)) document.title = pageTitle(locale)
+function storedLocale(): Locale | null {
+  const value = getCookie(LOCALE_COOKIE)
+  return locales.find((locale) => locale === value) ?? null
 }
 
 interface I18nContextType {
   locale: Locale
-  setLocale: (locale: Locale) => void
   t: (key: TranslationKey) => string
-  isTransitioning: boolean
 }
 
 const I18nContext = createContext<I18nContextType | null>(null)
 
-// `pageLocale` is the language the server rendered the page in (each root layout knows its own). `restoreChoice` is for
-// pages that have no language of their own, like the 404, which open in the language the visitor picked before.
+// `locale` and `messages` are the language the server rendered the page in (each root layout knows its own), so only
+// that one dictionary reaches the browser. `restore` is for the page that has no language of its own, the global 404:
+// it carries its few sentences in every language and opens in the language of the address (/ja/whatever) or, failing
+// that, the one the visitor picked before.
 export function I18nProvider({
   locale: pageLocale,
-  restoreChoice,
+  messages,
+  restore,
   children,
 }: {
   locale: Locale
-  restoreChoice: boolean
+  messages: Messages
+  restore?: Record<Locale, Partial<Messages>>
   children: ReactNode
 }) {
+  // Only once mounted, so the server HTML matches the first client render.
   const mounted = useMounted()
-  const [choice, setChoice] = useState<Locale | null>(null)
-  const [isTransitioning, setIsTransitioning] = useState(false)
-
-  // What was pressed wins, then (only once mounted, so the server HTML matches the first client render, and only when
-  // asked to) what the visitor picked on an earlier visit, then the language of the page.
-  const locale: Locale = choice ?? (restoreChoice && mounted ? storedLocale() : null) ?? pageLocale
+  const pathname = usePathname()
+  let locale = pageLocale
+  if (restore && mounted) {
+    const fromAddress = localeFromPath(pathname)
+    locale = fromAddress === "pt-BR" ? (storedLocale() ?? pageLocale) : fromAddress
+  }
+  const restored = restore?.[locale]
 
   useEffect(() => {
     document.documentElement.lang = htmlLangs[locale]
   }, [locale])
 
-  // The rewrite replaces the current history entry only, so going back (or following a link inside the same
-  // language tree) lands on an address of the page's own language: the address follows the language on screen again.
-  const pathname = usePathname()
-  useEffect(() => {
-    if (choice && pathname) showLanguageInAddressBar(choice)
-  }, [choice, pathname])
-
-  function setLocale(newLocale: Locale) {
-    if (newLocale === locale) return
-
-    setIsTransitioning(true)
-    setCookie(LOCALE_COOKIE, newLocale, 365)
-
-    setTimeout(() => {
-      setChoice(newLocale)
-      showLanguageInAddressBar(newLocale)
-      setTimeout(() => {
-        setIsTransitioning(false)
-      }, 800)
-    }, 400)
-  }
-
   function t(key: TranslationKey): string {
-    return translations[locale][key] || key
+    return restored?.[key] ?? messages[key] ?? key
   }
 
-  return (
-    <I18nContext.Provider value={{ locale, setLocale, t, isTransitioning }}>
-      {children}
-    </I18nContext.Provider>
-  )
+  return <I18nContext.Provider value={{ locale, t }}>{children}</I18nContext.Provider>
 }
 
 export function useI18n() {

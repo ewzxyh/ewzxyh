@@ -4,6 +4,8 @@ import { useEffect, useRef } from "react"
 import { gsap } from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
 import { DrawSVGPlugin } from "gsap/DrawSVGPlugin"
+import { useReducedMotion } from "@/hooks/use-reduced-motion"
+import { useLoading } from "./loading-context"
 
 gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin)
 
@@ -20,8 +22,13 @@ export function ScrollFillLogo() {
   const containerRef = useRef<HTMLDivElement>(null)
   const svgRef = useRef<SVGSVGElement>(null)
   const pathsRef = useRef<SVGPathElement[]>([])
+  const reducedMotion = useReducedMotion()
+  const { isLoadingComplete } = useLoading()
 
   useEffect(() => {
+    // With motion reduced the logo is simply there, filled. Otherwise it is set up after the loader, like its grid.
+    if (reducedMotion || !isLoadingComplete) return
+
     const container = containerRef.current
     const svg = svgRef.current
     const pathElements = pathsRef.current.filter(Boolean)
@@ -43,9 +50,11 @@ export function ScrollFillLogo() {
       // Create timeline for scroll animation
       const tl = gsap.timeline({
         scrollTrigger: {
-          trigger: container,
-          start: "top bottom",
-          end: "bottom top",
+          // The tile sits in a sticky grid, so the scroll is measured on the box the grid sticks in (.bento-pin, two
+          // screens tall): from the tile reaching the bottom of the screen to its bottom reaching the top.
+          trigger: container.closest(".bento-pin") ?? container,
+          start: "12.5% bottom",
+          end: "37.5% top",
           scrub: 1,
         },
       })
@@ -89,7 +98,7 @@ export function ScrollFillLogo() {
     }, container)
 
     return () => ctx.revert()
-  }, [])
+  }, [reducedMotion, isLoadingComplete])
 
   return (
     <div
@@ -117,7 +126,6 @@ export function ScrollFillLogo() {
             fill="currentColor"
             stroke="currentColor"
             strokeWidth="2"
-            style={{ fillOpacity: 0, strokeOpacity: 0.3 }}
           />
         ))}
       </svg>

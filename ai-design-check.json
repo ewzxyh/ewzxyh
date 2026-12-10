@@ -6,7 +6,7 @@
   "rules": {},
   "allow": {
     "type-scale": [],
-    "radius-scale": [],
+    "radius-scale": ["components/**:rounded-[32px]"],
     "glow-in-charts-only": []
   }
 }

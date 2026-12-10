@@ -13,7 +13,7 @@
 import { createHash } from "node:crypto"
 import { existsSync, readFileSync } from "node:fs"
 import { join } from "node:path"
-import { personName, type SiteLocale, siteName, siteUrl } from "./site"
+import { locales, personName, type SiteLocale, siteName, siteUrl } from "./site"
 
 export interface ShareImage {
   url: string
@@ -27,12 +27,12 @@ const publicDir = join(process.cwd(), "public")
 
 const currentImage = "/og/enzo-yoshida-product-engineer.webp"
 
-const ogCandidates: Record<SiteLocale, string[]> = {
+const ogCandidates: Partial<Record<SiteLocale, string[]>> = {
   "pt-BR": ["/og/ewzxyh-og-light.png", "/og/ewzxyh-og-light.jpg"],
   "en-US": ["/og/ewzxyh-og-light-en.png", "/og/ewzxyh-og-light-en.jpg"],
 }
 // Optional 2:1 card for X. When it does not exist the Open Graph image of the same language is reused.
-const xCandidates: Record<SiteLocale, string[]> = {
+const xCandidates: Partial<Record<SiteLocale, string[]>> = {
   "pt-BR": ["/og/ewzxyh-x-light.png", "/og/ewzxyh-x-light.jpg"],
   "en-US": ["/og/ewzxyh-x-light-en.png", "/og/ewzxyh-x-light-en.jpg"],
 }
@@ -66,24 +66,21 @@ function firstExisting(candidates: string[]) {
   return candidates.find((path) => existsSync(join(publicDir, path)))
 }
 
-// The English page prefers its own files and otherwise shows the Portuguese ones.
-const languageChain: Record<SiteLocale, SiteLocale[]> = { "pt-BR": ["pt-BR"], "en-US": ["en-US", "pt-BR"] }
+// Every page other than the Portuguese one prefers the English files and otherwise shows the Portuguese ones.
+const languageChain = (locale: SiteLocale): SiteLocale[] => (locale === "pt-BR" ? ["pt-BR"] : ["en-US", "pt-BR"])
 
 function pickShareImages(locale: SiteLocale): { og: ShareImage; x: ShareImage } {
-  const alt = `${siteName} (${personName}) - Product Engineer, Ewzxyh Labs`
-  const chain = languageChain[locale]
-  const og = describe(firstExisting(chain.flatMap((language) => ogCandidates[language])) ?? currentImage, alt)
+  const alt = `${siteName} (${personName}) - AI Engineer, Product Engineer, Ewzxyh Labs`
+  const chain = languageChain(locale)
+  const og = describe(firstExisting(chain.flatMap((language) => ogCandidates[language] ?? [])) ?? currentImage, alt)
   // X takes the native 2:1 card of a language when there is one, then that language's Open Graph image.
-  const xPath = firstExisting(chain.flatMap((language) => [...xCandidates[language], ...ogCandidates[language]]))
+  const xPath = firstExisting(chain.flatMap((language) => [...(xCandidates[language] ?? []), ...(ogCandidates[language] ?? [])]))
   return { og, x: xPath ? describe(xPath, alt) : og }
 }
 
 // Read once when the module loads, never during a render: under `next dev`, watchpack's graceful-fs patch makes every
 // readFileSync call Date.now(), which Next.js rejects inside a prerender (blocking-prerender-current-time).
-const shareImages: Record<SiteLocale, { og: ShareImage; x: ShareImage }> = {
-  "pt-BR": pickShareImages("pt-BR"),
-  "en-US": pickShareImages("en-US"),
-}
+const shareImages = Object.fromEntries(locales.map((locale) => [locale, pickShareImages(locale)])) as Record<SiteLocale, { og: ShareImage; x: ShareImage }>
 
 export function getShareImages(locale: SiteLocale) {
   return shareImages[locale]

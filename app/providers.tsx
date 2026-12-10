@@ -8,6 +8,7 @@ import { SmoothScroll } from "@/components/smooth-scroll"
 import { onIdle } from "@/lib/idle"
 import { I18nProvider } from "@/lib/i18n"
 import type { SiteLocale } from "@/lib/site"
+import type { Messages } from "@/lib/translations"
 
 const interactiveSelector =
   'a[href], button, input, select, textarea, summary, [role="button"], [role="link"], [role="switch"], [role="tab"]'
@@ -65,18 +66,19 @@ function InteractionSounds() {
   return null
 }
 
-// The animated WebGL background (and its pointer trail) lives in the home hero only, see components/portfolio/hero.tsx.
 export function Providers({
   locale,
-  restoreChoice,
+  messages,
+  restore,
   children,
 }: {
   locale: SiteLocale
-  restoreChoice: boolean
+  messages: Messages
+  restore?: Record<SiteLocale, Partial<Messages>>
   children: ReactNode
 }) {
   return (
-    <I18nProvider locale={locale} restoreChoice={restoreChoice}>
+    <I18nProvider locale={locale} messages={messages} restore={restore}>
       <SkipLink />
       <LoadingProvider>
         <InteractionSounds />

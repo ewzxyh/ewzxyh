@@ -11,7 +11,6 @@ import {
   formatPeriod,
   localize,
   projects,
-  skillCategories,
   tagLabel,
   workExperience,
   workplaces,
@@ -19,6 +18,7 @@ import {
 import {
   brandName,
   contactEmail,
+  type DocLocale,
   handle,
   pageUrl,
   personName,
@@ -31,11 +31,14 @@ import {
   socialProfiles,
   whatsappNumber,
 } from "./site"
-import { type Locale, translations, type TranslationKey } from "./translations"
+import { type DocCopyKey, docCopy, translations, type TranslationKey } from "./translations"
 
-export type DocId = "index" | "about" | "services" | "skills" | "experience" | "projects" | "contact"
+// The twins exist in the two languages the content is written in.
+type Locale = DocLocale
 
-export const docIds: readonly DocId[] = ["index", "about", "services", "skills", "experience", "projects", "contact"]
+export type DocId = "index" | "about" | "services" | "experience" | "projects" | "contact"
+
+export const docIds: readonly DocId[] = ["index", "about", "services", "experience", "projects", "contact"]
 
 export const docLocales: readonly Locale[] = ["pt-BR", "en-US"]
 
@@ -56,7 +59,7 @@ function whatsappLink(locale: Locale) {
   return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`
 }
 
-const tr = (locale: Locale, key: TranslationKey) => translations[locale][key]
+const tr = (locale: Locale, key: TranslationKey | DocCopyKey) => ({ ...translations[locale], ...docCopy[locale] })[key]
 
 const bullet = (items: string[]) => items.map((item) => `- ${item}`).join("\n")
 
@@ -64,7 +67,7 @@ const bullet = (items: string[]) => items.map((item) => `- ${item}`).join("\n")
 
 const text = {
   "pt-BR": {
-    pageTitle: `${personName} (${siteName}): Product Engineer e desenvolvedor full-stack`,
+    pageTitle: `${personName} (${siteName}): AI Engineer e Product Engineer`,
     summary: siteDescription,
     updated: "Atualizado em",
     language: "Idioma do conteúdo",
@@ -88,7 +91,6 @@ const text = {
     email: "E-mail",
     about: "Sobre",
     services: "Serviços",
-    skills: "Habilidades",
     experienceTitle: "Experiência e formação",
     work: "Experiência profissional",
     education: "Formação",
@@ -104,7 +106,7 @@ const text = {
     location: "Local",
   },
   "en-US": {
-    pageTitle: `${personName} (${siteName}): Product Engineer`,
+    pageTitle: `${personName} (${siteName}): AI Engineer and Product Engineer`,
     summary: siteDescriptionEn,
     updated: "Last updated",
     language: "Content language",
@@ -128,7 +130,6 @@ const text = {
     email: "Email",
     about: "About",
     services: "Services",
-    skills: "Skills",
     experienceTitle: "Experience and education",
     work: "Work experience",
     education: "Education",
@@ -151,7 +152,6 @@ function frontMatter(id: DocId, locale: Locale) {
     index: t.pageTitle,
     about: `${t.about} | ${siteName}`,
     services: `${t.services} | ${brandName}`,
-    skills: `${t.skills} | ${siteName}`,
     experience: `${t.work} | ${siteName}`,
     projects: `${t.projectsTitle} | ${siteName}`,
     contact: `${t.contact} | ${siteName}`,
@@ -182,11 +182,11 @@ function factsBlock(locale: Locale, level: number) {
     "",
     bullet([
       `**${t.name}:** ${personName} (${t.alsoKnownAs} ${siteName}, ${handle})`,
-      `**${t.role}:** ${locale === "pt-BR" ? "Product Engineer e desenvolvedor full-stack" : "Product Engineer"}`,
+      `**${t.role}:** AI Engineer, Product Engineer, Forward Deployed Engineer`,
       `**${t.studio}:** ${brandName} (${t.founder}: ${personName})`,
       `**${t.trackRecord}:** 5+ ${t.years}; 50+ ${t.projects}; 630+ ${t.operators} (${t.operatorsNote})`,
       `**${t.languages}:** ${t.languagesValue}`,
-      `**${t.availability}:** ${tr(locale, "about.status")}`,
+      `**${t.availability}:** ${tr(locale, "nav.openToWork")}`,
       `**${t.site}:** ${pageUrl(locale)}`,
       `**${t.contactLabel}:** [${contactEmail}](mailto:${contactEmail}), [WhatsApp](${whatsappLink(locale)})`,
     ]),
@@ -194,14 +194,18 @@ function factsBlock(locale: Locale, level: number) {
   ].join("\n")
 }
 
+const roleNames = { ai: "AI Engineer", product: "Product Engineer", fde: "Forward Deployed Engineer" }
+
 function aboutSection(locale: Locale, level: number) {
   const t = text[locale]
   // The bio already marks names with **, which is markdown bold.
   const paragraphs = (["about.p1", "about.p2", "about.p3"] as const).flatMap((key) => [tr(locale, key), ""])
-  const highlights = (["product", "design", "fullstack"] as const).map(
-    (key) => `**${tr(locale, `about.${key}`)}:** ${tr(locale, `about.${key}.desc`)}`,
-  )
-  return [h(level, t.about), "", ...paragraphs, bullet(highlights), "", `*${tr(locale, "about.status")}*`, ""].join("\n")
+  // The three roles of the page, each followed by its proof (the page prints the first two of the three).
+  const roles = (["ai", "product", "fde"] as const).map((key) => {
+    const proof = (["b1", "b2", "b3"] as const).map((item) => tr(locale, `roles.${key}.${item}`)).join(" ")
+    return `**${roleNames[key]}:** ${tr(locale, `roles.${key}.line`)} ${proof}`
+  })
+  return [h(level, t.about), "", ...paragraphs, bullet(roles), "", `*${tr(locale, "nav.openToWork")}*`, ""].join("\n")
 }
 
 function servicesSection(locale: Locale, level: number) {
@@ -210,15 +214,6 @@ function servicesSection(locale: Locale, level: number) {
     (key) => `**${tr(locale, `services.${key}`)}:** ${tr(locale, `services.${key}.desc`)}`,
   )
   return [h(level, `${t.services}: ${tr(locale, "services.title")}`), "", tr(locale, "services.description"), "", bullet(items), ""].join("\n")
-}
-
-function skillsSection(locale: Locale, level: number) {
-  const t = text[locale]
-  const groups = skillCategories.map((category) => {
-    const items = category.skills.map((skill) => `**${skill.name}:** ${tr(locale, skill.descriptionKey)}`)
-    return [h(level + 1, tr(locale, category.titleKey)), "", bullet(items), ""].join("\n")
-  })
-  return [h(level, t.skills), "", ...groups].join("\n")
 }
 
 function experienceSection(locale: Locale, level: number) {
@@ -273,7 +268,7 @@ function projectsSection(locale: Locale, level: number) {
       "",
     ].join("\n")
   })
-  return [h(level, t.projectsTitle), "", tr(locale, "projects.description"), "", ...items].join("\n")
+  return [h(level, t.projectsTitle), "", tr(locale, "work.lede"), "", ...items].join("\n")
 }
 
 function profileLinks(locale: Locale) {
@@ -293,7 +288,7 @@ function contactSection(locale: Locale, level: number) {
     "",
     `**${tr(locale, "contact.title")}**`,
     "",
-    tr(locale, "contact.description"),
+    tr(locale, "contact.lede"),
     "",
     bullet([`**${t.email}:** [${contactEmail}](mailto:${contactEmail})`, ...profileLinks(locale).map((link) => link)]),
     "",
@@ -312,24 +307,24 @@ function faqSection(locale: Locale, level: number) {
       ? [
           [
             "Quem é Enzo Yoshida?",
-            `${personName} (${siteName}, @${handle}) é Product Engineer e desenvolvedor full-stack, fundador da ${brandName}. Combina visão de produto com execução técnica para entregar MVPs, SaaS, dashboards, integrações e automações sob medida, com mais de 5 anos de experiência.`,
+            `${personName} (${siteName}, @${handle}) é AI Engineer, Product Engineer e Forward Deployed Engineer, fundador da ${brandName}. Combina visão de produto com execução técnica para entregar MVPs, SaaS, dashboards, integrações e automações sob medida, com mais de 5 anos de experiência.`,
           ],
           ["O que a Ewzxyh Labs faz?", `${tr(locale, "services.description")} Os serviços são: ${(["products", "systems", "automation"] as const).map((key) => tr(locale, `services.${key}`)).join("; ")}.`],
           ["Quais tecnologias ele usa?", `${stack.join(", ")}.`],
           ["Quais são os projetos em destaque?", `${featured}. Detalhes em ${docUrl("projects", locale)}.`],
-          ["Ele está disponível para novos projetos?", `${tr(locale, "about.status")}. O contato é direto: ${contactEmail} ou WhatsApp.`],
-          ["Em quais idiomas ele trabalha?", `${t.languagesValue}. O portfólio está disponível nos dois idiomas.`],
+          ["Ele está disponível para novos projetos?", `${tr(locale, "nav.openToWork")}. O contato é direto: ${contactEmail} ou WhatsApp.`],
+          ["Em quais idiomas ele trabalha?", `${t.languagesValue}. O portfólio também está em espanhol, chinês e japonês.`],
         ]
       : [
           [
             "Who is Enzo Yoshida?",
-            `${personName} (${siteName}, @${handle}) is a Product Engineer and the founder of ${brandName}. He combines product thinking with technical execution to ship custom MVPs, SaaS products, dashboards, integrations and automations, with 5+ years of experience.`,
+            `${personName} (${siteName}, @${handle}) is an AI Engineer, Product Engineer and Forward Deployed Engineer, and the founder of ${brandName}. He combines product thinking with technical execution to ship custom MVPs, SaaS products, dashboards, integrations and automations, with 5+ years of experience.`,
           ],
           ["What does Ewzxyh Labs do?", `${tr(locale, "services.description")} The services are: ${(["products", "systems", "automation"] as const).map((key) => tr(locale, `services.${key}`)).join("; ")}.`],
           ["Which technologies does he use?", `${stack.join(", ")}.`],
           ["What are the featured projects?", `${featured}. Details at ${docUrl("projects", locale)}.`],
-          ["Is he available for new projects?", `${tr(locale, "about.status")}. Contact is direct: ${contactEmail} or WhatsApp.`],
-          ["Which languages does he work in?", `${t.languagesValue}. The portfolio is available in both languages.`],
+          ["Is he available for new projects?", `${tr(locale, "nav.openToWork")}. Contact is direct: ${contactEmail} or WhatsApp.`],
+          ["Which languages does he work in?", `${t.languagesValue}. The portfolio is also available in Spanish, Chinese and Japanese.`],
         ]
 
   const blocks = qa.map(([question, answer]) => [h(level + 1, question), "", answer, ""].join("\n"))
@@ -365,8 +360,6 @@ function body(id: DocId, locale: Locale, level: number) {
       return aboutSection(locale, level)
     case "services":
       return servicesSection(locale, level)
-    case "skills":
-      return skillsSection(locale, level)
     case "experience":
       return experienceSection(locale, level)
     case "projects":
@@ -383,14 +376,13 @@ function indexBody(locale: Locale) {
   return [
     `# ${personName} (${siteName})`,
     "",
-    `> Product Engineer · ${brandName}. ${tr(locale, "hero.subtitle")}`,
+    `> AI Engineer · Product Engineer · Forward Deployed Engineer. ${tr(locale, "hero.title.a")} ${tr(locale, "hero.title.b")}.`,
     "",
     t.summary,
     "",
     factsBlock(locale, 2),
     aboutSection(locale, 2),
     servicesSection(locale, 2),
-    skillsSection(locale, 2),
     experienceSection(locale, 2),
     projectsSection(locale, 2),
     contactSection(locale, 2),
@@ -415,8 +407,8 @@ const leadProjects = (locale: Locale) =>
 
 const docSummaries: Record<DocId, Record<Locale, string>> = {
   index: {
-    "pt-BR": "Portfólio completo em uma página: fatos rápidos, sobre, serviços, habilidades, experiência, projetos, contato e perguntas frequentes.",
-    "en-US": "The whole portfolio on one page: quick facts, about, services, skills, experience, projects, contact and FAQ.",
+    "pt-BR": "Portfólio completo em uma página: fatos rápidos, sobre, serviços, experiência, projetos, contato e perguntas frequentes.",
+    "en-US": "The whole portfolio on one page: quick facts, about, services, experience, projects, contact and FAQ.",
   },
   about: {
     "pt-BR": "Quem é Enzo Yoshida, como trabalha e o que valoriza.",
@@ -425,10 +417,6 @@ const docSummaries: Record<DocId, Record<Locale, string>> = {
   services: {
     "pt-BR": "O que a Ewzxyh Labs entrega: MVPs e SaaS, dashboards e integrações, automação operacional.",
     "en-US": "What Ewzxyh Labs delivers: MVPs and SaaS, dashboards and integrations, operational automation.",
-  },
-  skills: {
-    "pt-BR": "Tecnologias de front-end, back-end, pagamentos e integrações, infra e IA, com descrição de cada uma.",
-    "en-US": "Front-end, back-end, payments and integrations, infrastructure and AI technologies, each with a short description.",
   },
   experience: {
     "pt-BR": "Experiência profissional e formação acadêmica, com períodos e tecnologias.",
@@ -448,7 +436,6 @@ const docLabels: Record<DocId, Record<Locale, string>> = {
   index: { "pt-BR": "Portfólio completo", "en-US": "Full portfolio" },
   about: { "pt-BR": "Sobre", "en-US": "About" },
   services: { "pt-BR": "Serviços", "en-US": "Services" },
-  skills: { "pt-BR": "Habilidades", "en-US": "Skills" },
   experience: { "pt-BR": "Experiência", "en-US": "Experience" },
   projects: { "pt-BR": "Projetos", "en-US": "Projects" },
   contact: { "pt-BR": "Contato", "en-US": "Contact" },
@@ -460,7 +447,7 @@ export function renderLlmsTxt() {
   const lines: string[] = [
     `# ${siteName}`,
     "",
-    `> ${personName} (${siteName}, @${handle}) is a Brazilian Product Engineer and the founder of ${brandName}. He builds MVPs, SaaS products, dashboards, integrations and operational automations with Next.js. Português: Product Engineer e desenvolvedor full-stack, fundador da ${brandName}, com 5+ anos criando MVPs, SaaS, dashboards, integrações e automações sob medida com Next.js.`,
+    `> ${personName} (${siteName}, @${handle}) is a Brazilian AI Engineer, Product Engineer and Forward Deployed Engineer, and the founder of ${brandName}. He builds MVPs, SaaS products, dashboards, integrations and operational automations with Next.js. Português: Product Engineer e desenvolvedor full-stack, fundador da ${brandName}, com 5+ anos criando MVPs, SaaS, dashboards, integrações e automações sob medida com Next.js.`,
     "",
     "This site is a bilingual (pt-BR and en) portfolio: a one-page home per language, plus a case-study page per project. The Markdown pages below contain the same content as the home pages, one topic per file, in both languages.",
     "",

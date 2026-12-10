@@ -61,6 +61,9 @@ const nextConfig: NextConfig = {
       // One language per URL (see lib/site.ts): Bing and other consumers read the language from this header.
       { source: "/", headers: [{ key: "Content-Language", value: "pt-BR" }] },
       { source: "/en", headers: [{ key: "Content-Language", value: "en" }] },
+      { source: "/es", headers: [{ key: "Content-Language", value: "es" }] },
+      { source: "/zh", headers: [{ key: "Content-Language", value: "zh-Hans" }] },
+      { source: "/ja", headers: [{ key: "Content-Language", value: "ja" }] },
       ...["gallery", "hero", "loader", "empresas", "estudo", "certificados", "og", "favicon", "lottie"].map((directory) => ({
         source: `/${directory}/:path*`,
         headers: staticAssetCacheControl,

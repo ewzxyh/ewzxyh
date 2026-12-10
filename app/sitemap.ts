@@ -1,10 +1,10 @@
 import type { MetadataRoute } from "next"
 import { caseStudySlugs, getCaseStudy } from "@/lib/case-studies"
 import { getShareImages } from "@/lib/share-images"
-import { alternateLanguages, pageUrl, projectPath, type SiteLocale, siteLastModified, siteUrl } from "@/lib/site"
+import { alternateLanguages, locales, pageUrl, projectPath, type SiteLocale, siteLastModified, siteUrl } from "@/lib/site"
 
-// The public HTML pages, each in both languages and each listing both (hreflang reciprocity): the two home pages and
-// one page per project. The markdown twins and llms.txt are discovered through <link rel="alternate">, robots.txt and
+// The public HTML pages, each in every language and each listing all of them (hreflang reciprocity): the home pages
+// and one page per project. The markdown twins and llms.txt are discovered through <link rel="alternate">, robots.txt and
 // /llms.txt, so they are not listed here (a sitemap is for pages that should appear in search results).
 const absolute = (paths: Record<string, string>) => Object.fromEntries(Object.entries(paths).map(([code, path]) => [code, `${siteUrl}${path}`]))
 
@@ -24,7 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const media = getCaseStudy(slug)?.media
     const images = [media?.desktop?.src, media?.mobile?.src].filter(Boolean).map((src) => `${siteUrl}${src}`)
     const languages = absolute(alternateLanguages((locale) => projectPath(locale, slug)))
-    return (["pt-BR", "en-US"] as const).map((locale) => ({
+    return locales.map((locale) => ({
       url: `${siteUrl}${projectPath(locale, slug)}`,
       lastModified: siteLastModified,
       changeFrequency: "monthly" as const,
@@ -34,5 +34,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }))
   })
 
-  return [home("pt-BR", 1), home("en-US", 0.9), ...projects]
+  return [...locales.map((locale) => home(locale, locale === "pt-BR" ? 1 : 0.9)), ...projects]
 }

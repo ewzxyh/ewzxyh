@@ -1,6 +1,8 @@
 // Case-study pages, one per project in lib/profile.ts, in the same order.
 
-import { localize, projects } from "../profile"
+import { translate } from "../content-i18n"
+import { projects } from "../profile"
+import { translations } from "../translations"
 import type { SiteLocale } from "../site"
 import { casepay } from "./casepay"
 import { caseshop } from "./caseshop"
@@ -35,12 +37,10 @@ export function getProject(slug: string) {
   return projects.find((project) => project.id === slug)
 }
 
-const caseStudyLabel: Record<SiteLocale, string> = { "pt-BR": "estudo de caso", "en-US": "case study" }
-
 // "Grapnel: estudo de caso"; the root layout's title template adds " | Enzo Yoshida".
 export function caseStudyTitle(slug: string, locale: SiteLocale) {
   const project = getProject(slug)
-  return project ? `${localize(project.title, locale)}: ${caseStudyLabel[locale]}` : slug
+  return project ? `${translate(project.title, locale)}: ${translations[locale]["case.study"]}` : slug
 }
 
 // The projects before and after this one in the grid (wrapping around), for the links at the end of a page.

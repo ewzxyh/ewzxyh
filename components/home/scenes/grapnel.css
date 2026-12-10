@@ -1,0 +1,139 @@
+/* The window stands whole on the panel and the chat card sits across its corner, so the stage clips nothing. */
+.cc-look.gp .ss-stage {
+	--ss-accent: #155dfc;
+	overflow: visible;
+	background: transparent;
+	border-radius: 0;
+}
+
+.cc-look.gp .gp-win {
+	position: absolute;
+	top: 20px;
+	left: 20px;
+	width: 440px;
+	height: 372px;
+}
+
+.cc-look.gp .gp-list {
+	display: flex;
+	flex-direction: column;
+	padding: 6px 8px 6px 13.5px;
+}
+
+.cc-look.gp .gp-row {
+	column-gap: 14px;
+}
+
+/* The tool name is code: the site's mono face, faint until the call runs. */
+.cc-look.gp .gp-tool {
+	color: var(--ss-text-faint);
+	font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+	font-size: 14px;
+	font-weight: 500;
+	letter-spacing: -0.02em;
+	transition: color 0.3s ease;
+}
+
+.cc-look.gp .gp-row:not([data-state="idle"]) .gp-tool {
+	color: var(--ss-text-strong);
+}
+
+/* One step: a hollow ring that spins while the call runs and fills green with a check when it returns. */
+.cc-look.gp .gp-step {
+	display: grid;
+	place-items: center;
+	width: 28px;
+	height: 28px;
+	border: 2px solid var(--ss-line);
+	border-radius: 8px;
+	color: transparent;
+	transition:
+		background-color 0.3s ease,
+		border-color 0.3s ease,
+		color 0.2s ease;
+}
+
+.cc-look.gp .gp-row[data-state="running"] .gp-step {
+	border-color: var(--ss-accent);
+	border-radius: 999px;
+	border-right-color: transparent;
+	animation: gp-spin 0.7s linear infinite;
+}
+
+.cc-look.gp .gp-row[data-state="done"] .gp-step {
+	border-color: #16a34a;
+	background: #16a34a;
+	color: #fff;
+}
+
+@keyframes gp-spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+.cc-look.gp .gp-chat {
+	position: absolute;
+	right: 20px;
+	bottom: 20px;
+	display: flex;
+	flex-direction: column;
+	width: 300px;
+	height: 168px;
+	padding: 12px 12px 14px;
+}
+
+.cc-look.gp .gp-chat-head {
+	display: flex;
+	flex: none;
+	align-items: center;
+	gap: 10px;
+	padding-bottom: 10px;
+	border-bottom: 1px solid var(--ss-line);
+}
+
+.cc-look.gp .gp-wa {
+	display: grid;
+	place-items: center;
+	width: 26px;
+	height: 26px;
+	border-radius: 999px;
+	background: #25d366;
+	color: #fff;
+}
+
+.cc-look.gp .gp-wa svg {
+	width: 16px;
+	height: 16px;
+}
+
+/* WhatsApp's own bubble colours: the customer in grey, the answer sent from the number in green. */
+.cc-look.gp .gp-thread {
+	--ss-thread-size: 14.5px;
+	--ss-me: #d9fdd3;
+	--ss-me-text: #111b21;
+	--ss-them: #f0f2f5;
+	--ss-them-text: #111b21;
+	flex: 1;
+	padding-top: 10px;
+}
+
+.cc-look.gp .ss-stage[data-layout="compact"] .gp-win {
+	top: 12px;
+	left: 12px;
+	width: 310px;
+	height: 276px;
+}
+
+.cc-look.gp .ss-stage[data-layout="compact"] .gp-chat {
+	right: 12px;
+	bottom: 12px;
+	width: 270px;
+	height: 150px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.cc-look.gp .gp-row[data-state="running"] .gp-step {
+		animation: none;
+	}
+}

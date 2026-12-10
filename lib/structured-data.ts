@@ -1,4 +1,4 @@
-// JSON-LD for the two home pages: one linked @graph (WebSite, ProfilePage, Person, Organization, images).
+// JSON-LD for the home pages (one per language): one linked @graph (WebSite, ProfilePage, Person, Organization, images).
 //
 // Everything stated here is also visible on the page (name, role, services, links), which is what Google asks of
 // structured data. The graph also gives AI answer engines an unambiguous entity: who Enzo is, what Ewzxyh Labs
@@ -9,8 +9,10 @@ import { getShareImages } from "./share-images"
 import {
   brandName,
   contactEmail,
+  type DocLocale,
   handle,
   htmlLangs,
+  locales,
   pageDescription,
   pageTitle,
   pageUrl,
@@ -21,7 +23,7 @@ import {
   siteUrl,
   socialProfiles,
 } from "./site"
-import { translations } from "./translations"
+import { docCopy, translations } from "./translations"
 
 const ids = {
   website: `${siteUrl}/#website`,
@@ -35,7 +37,12 @@ const ids = {
 const personProfiles = Object.values(socialProfiles)
 
 const knowsAbout = [
+  "AI engineering",
+  "AI agents",
+  "Model Context Protocol (MCP)",
+  "LLM evaluation",
   "Product engineering",
+  "Forward deployed engineering",
   "MVP development",
   "SaaS",
   "Next.js",
@@ -68,13 +75,15 @@ const dateModified = `${siteLastModified}T00:00:00-03:00`
 export function getProfileJsonLd(locale: SiteLocale) {
   const share = getShareImages(locale).og
   const copy = translations[locale]
+  // The studio's services are written in Portuguese and English only.
+  const studio = docCopy[locale as DocLocale] ?? docCopy["en-US"]
   const description = pageDescription(locale)
   const profilePageId = `${pageUrl(locale)}#profile-page`
 
   const services = [
-    { name: copy["services.products"], description: copy["services.products.desc"] },
-    { name: copy["services.systems"], description: copy["services.systems.desc"] },
-    { name: copy["services.automation"], description: copy["services.automation.desc"] },
+    { name: studio["services.products"], description: studio["services.products.desc"] },
+    { name: studio["services.systems"], description: studio["services.systems.desc"] },
+    { name: studio["services.automation"], description: studio["services.automation.desc"] },
   ]
 
   return {
@@ -86,7 +95,7 @@ export function getProfileJsonLd(locale: SiteLocale) {
         url: `${siteUrl}/`,
         name: siteName,
         alternateName: [brandName, "ewzxyh.com"],
-        inLanguage: [htmlLangs["pt-BR"], htmlLangs["en-US"]],
+        inLanguage: locales.map((code) => htmlLangs[code]),
         publisher: { "@id": ids.person },
       },
       {
@@ -116,7 +125,7 @@ export function getProfileJsonLd(locale: SiteLocale) {
         mainEntityOfPage: { "@id": profilePageId },
         image: { "@id": ids.portrait },
         email: contactEmail,
-        jobTitle: locale === "pt-BR" ? "Product Engineer e desenvolvedor full-stack" : "Product Engineer",
+        jobTitle: ["AI Engineer", "Product Engineer", "Forward Deployed Engineer"],
         description,
         worksFor: { "@id": ids.organization },
         alumniOf: { "@type": "CollegeOrUniversity", name: "Pontifícia Universidade Católica de Goiás", alternateName: "PUC Goiás" },
@@ -129,7 +138,7 @@ export function getProfileJsonLd(locale: SiteLocale) {
         "@id": ids.organization,
         name: brandName,
         url: `${siteUrl}/`,
-        description: copy["services.description"],
+        description: studio["services.description"],
         logo: {
           "@type": "ImageObject",
           url: `${siteUrl}/favicon/android-chrome-512x512.png`,

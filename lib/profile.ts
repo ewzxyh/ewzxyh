@@ -1,13 +1,16 @@
 // Portfolio facts shared by the page and by everything generated for crawlers and agents
 // (markdown twins, llms.txt, JSON-LD). Plain data: no JSX, no "use client".
 
+import type { DocLocale } from "./site"
 import type { Locale, TranslationKey } from "./translations"
 
-// Text that reads the same in both languages is a plain string; anything else carries both spellings.
-export type Text = string | Record<Locale, string>
+// Text that reads the same in every language is a plain string; anything else is written in Portuguese and English.
+// The other languages are translations of the English text: server code resolves them with lib/content-i18n.ts before
+// anything reaches the browser, and what is not translated yet shows the English text.
+export type Text = string | Record<DocLocale, string>
 
 export function localize(text: Text, locale: Locale) {
-  return typeof text === "string" ? text : text[locale]
+  return typeof text === "string" ? text : (text[locale as DocLocale] ?? text["en-US"])
 }
 
 // ---------- Periods ----------
@@ -20,20 +23,24 @@ export interface Period {
   to?: Month | "present"
 }
 
-const monthNames: Record<Locale, string[]> = {
+const monthNames: Record<DocLocale, string[]> = {
   "pt-BR": ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"],
   "en-US": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
 }
 
 function formatMonth(value: Month, locale: Locale) {
   const [year, month] = value.split("-")
-  return `${monthNames[locale][Number(month) - 1]} ${year}`
+  const names = monthNames[locale as DocLocale]
+  if (names) return `${names[Number(month) - 1]} ${year}`
+  return new Intl.DateTimeFormat(locale, { year: "numeric", month: "short", timeZone: "UTC" }).format(new Date(Date.UTC(Number(year), Number(month) - 1, 1)))
 }
+
+const present: Record<Locale, string> = { "pt-BR": "atual", "en-US": "Present", es: "actualidad", "zh-CN": "至今", ja: "現在" }
 
 export function formatPeriod(period: Period, locale: Locale) {
   const start = formatMonth(period.from, locale)
   if (!period.to) return start
-  const end = period.to === "present" ? (locale === "pt-BR" ? "atual" : "Present") : formatMonth(period.to, locale)
+  const end = period.to === "present" ? present[locale] : formatMonth(period.to, locale)
   return `${start} – ${end}`
 }
 
@@ -41,7 +48,7 @@ export function formatPeriod(period: Period, locale: Locale) {
 
 interface TagInfo {
   label: Text
-  description: Record<Locale, string>
+  description: Record<DocLocale, string>
 }
 
 const tagCatalog = {
@@ -98,7 +105,7 @@ export function tagLabel(id: TagId, locale: Locale) {
   return localize(tagCatalog[id].label, locale)
 }
 
-export function tagDescription(id: TagId, locale: Locale) {
+export function tagDescription(id: TagId, locale: DocLocale) {
   return tagCatalog[id].description[locale]
 }
 
@@ -107,11 +114,11 @@ export function tagDescription(id: TagId, locale: Locale) {
 export const employmentTypes = {
   "self-employed": { "pt-BR": "Autônomo", "en-US": "Self-employed" },
   freelance: { "pt-BR": "Freelance", "en-US": "Freelance" },
-} satisfies Record<string, Record<Locale, string>>
+} satisfies Record<string, Record<DocLocale, string>>
 
 export const workplaces = {
   remote: { "pt-BR": "Remoto", "en-US": "Remote" },
-} satisfies Record<string, Record<Locale, string>>
+} satisfies Record<string, Record<DocLocale, string>>
 
 export interface ExperienceItem {
   company: string
@@ -121,7 +128,9 @@ export interface ExperienceItem {
   workplace: keyof typeof workplaces
   type: keyof typeof employmentTypes
   tags: TagId[]
+  // A transparent mark in its own colours and the tile behind it: a wash of the brand's colour, or the brand's solid.
   logo?: string
+  logoBg?: string
   // Project pages (ids in `projects`) that came out of this role.
   projects?: string[]
 }
@@ -140,6 +149,7 @@ export interface EducationItem {
   location: Text
   status?: EducationStatus
   logo?: string
+  logoBg?: string
 }
 
 // The studio first, then the products and roles by relevance; every role is still running.
@@ -152,7 +162,8 @@ export const workExperience: ExperienceItem[] = [
     workplace: "remote",
     type: "self-employed",
     tags: ["productDevelopment", "softwareDevelopment", "fullStack", "nextjs", "react", "javascript", "postgresql", "restApis", "webApps", "webgl", "design", "uxDesign", "webDesign", "itConsulting"],
-    logo: "/empresas/ewzxyh-logo-black.png",
+    logo: "/ewzxyh-icon-white.svg",
+    logoBg: "#0c0a09",
     projects: ["grapnel", "grapnel-agentes", "loteria-amazonas", "lorenzpay"],
   },
   {
@@ -163,7 +174,8 @@ export const workExperience: ExperienceItem[] = [
     workplace: "remote",
     type: "self-employed",
     tags: ["nextjs", "pix", "payments", "crm", "restApis", "appSecurity", "laravel", "entrepreneurship"],
-    logo: "/empresas/casepay.png",
+    logo: "/empresas/casepay.svg",
+    logoBg: "#eef5e9",
     projects: ["casepay"],
   },
   {
@@ -174,7 +186,8 @@ export const workExperience: ExperienceItem[] = [
     workplace: "remote",
     type: "freelance",
     tags: ["nextjs", "typescript", "react", "laravel", "restApis", "whatsappApi", "googleAds", "saas", "fullStack", "teamLeadership", "webgl", "gsap", "postgresql", "productDevelopment"],
-    logo: "/empresas/caselogoicon.png",
+    logo: "/empresas/case.svg",
+    logoBg: "#fff1e5",
     projects: ["casezap", "chatcase", "loteria-caseshop", "caseshop"],
   },
   {
@@ -185,7 +198,8 @@ export const workExperience: ExperienceItem[] = [
     workplace: "remote",
     type: "self-employed",
     tags: ["saas", "productEngineering", "productDevelopment", "nextjs", "typescript", "go", "restApis", "ecommerce", "softwareDevelopment"],
-    logo: "/empresas/lotohublogo.webp",
+    logo: "/empresas/lotohub.svg",
+    logoBg: "#eaedff",
     projects: ["lotohub", "marketplace-api"],
   },
   {
@@ -196,7 +210,8 @@ export const workExperience: ExperienceItem[] = [
     workplace: "remote",
     type: "freelance",
     tags: ["productEngineering", "processAutomation", "imageGeneration", "imageProcessing", "nextjs", "restApis", "whatsappApi", "postgresql", "design"],
-    logo: "/empresas/seloesgologo.jpeg",
+    logo: "/empresas/seloesgo.png",
+    logoBg: "#e3f1f8",
     projects: ["seloesgo"],
   },
   {
@@ -207,7 +222,8 @@ export const workExperience: ExperienceItem[] = [
     workplace: "remote",
     type: "freelance",
     tags: ["nextjs", "ecommerce", "automation", "googleAds", "techManagement"],
-    logo: "/empresas/rainhalogo.png",
+    logo: "/empresas/rainha.png",
+    logoBg: "#fbf2dc",
     projects: ["loteria-amazonas"],
   },
   {
@@ -218,7 +234,8 @@ export const workExperience: ExperienceItem[] = [
     workplace: "remote",
     type: "self-employed",
     tags: ["ecommerce", "wordpress", "googleAds", "marketing", "uxDesign", "graphicDesign", "salesManagement", "entrepreneurship"],
-    logo: "/empresas/lovtoklogo.jpeg",
+    logo: "/empresas/lovtok.png",
+    logoBg: "#dc447c",
   },
 ]
 
@@ -231,14 +248,16 @@ export const education: EducationItem[] = [
     period: { from: "2026-09", to: "2028-05" },
     location: { "pt-BR": "Canadá", "en-US": "Canada" },
     status: "in-progress",
-    logo: "/estudo/nbcc.jpg",
+    logo: "/estudo/nbcc.png",
+    logoBg: "#e6f1f4",
   },
   {
     institution: "PUC Goiás",
     degreeKey: "experience.edu.puc",
     period: { from: "2021-02", to: "2024-12" },
     location: { "pt-BR": "Brasil", "en-US": "Brazil" },
-    logo: "/estudo/pucgoias_logo.jpeg",
+    logo: "/estudo/puc.png",
+    logoBg: "#3c54ac",
   },
 ]
 
@@ -432,89 +451,5 @@ export const projects: Project[] = [
     },
     tags: ["Next.js", "PIX", "Landing page"],
     url: "https://lorenzpay.ewzxyh.com",
-  },
-]
-
-// ---------- Skills ----------
-
-export interface Skill {
-  name: string
-  icon: string
-  descriptionKey: TranslationKey
-}
-
-export interface SkillCategory {
-  titleKey: TranslationKey
-  skills: Skill[]
-}
-
-export const skillCategories: SkillCategory[] = [
-  {
-    titleKey: "skills.frontend",
-    skills: [
-      { name: "Next.js", icon: "nextjs", descriptionKey: "skills.nextjs.desc" },
-      { name: "React", icon: "react", descriptionKey: "skills.react.desc" },
-      { name: "TypeScript", icon: "typescript", descriptionKey: "skills.typescript.desc" },
-      { name: "JavaScript", icon: "javascript", descriptionKey: "skills.javascript.desc" },
-      { name: "Tailwind CSS", icon: "tailwindcss", descriptionKey: "skills.tailwind.desc" },
-      { name: "GSAP", icon: "gsap", descriptionKey: "skills.gsap.desc" },
-      { name: "WebGL", icon: "webgl", descriptionKey: "skills.webgl.desc" },
-      { name: "Three.js", icon: "threejs", descriptionKey: "skills.threejs.desc" },
-      { name: "Figma", icon: "figma", descriptionKey: "skills.figma.desc" },
-      { name: "Vite", icon: "vite", descriptionKey: "skills.vite.desc" },
-      { name: "Expo", icon: "expo", descriptionKey: "skills.expo.desc" },
-    ],
-  },
-  {
-    titleKey: "skills.backend",
-    skills: [
-      { name: "Node.js", icon: "nodejs", descriptionKey: "skills.nodejs.desc" },
-      { name: "Bun", icon: "bun", descriptionKey: "skills.bun.desc" },
-      { name: "Go", icon: "go", descriptionKey: "skills.go.desc" },
-      { name: "Laravel", icon: "laravel", descriptionKey: "skills.laravel.desc" },
-      { name: "PHP", icon: "php", descriptionKey: "skills.php.desc" },
-      { name: "REST API", icon: "openapi", descriptionKey: "skills.restapi.desc" },
-      { name: "PostgreSQL", icon: "postgresql", descriptionKey: "skills.postgresql.desc" },
-      { name: "MySQL", icon: "mysql", descriptionKey: "skills.mysql.desc" },
-      { name: "Supabase", icon: "supabase", descriptionKey: "skills.supabase.desc" },
-      { name: "Prisma", icon: "prisma", descriptionKey: "skills.prisma.desc" },
-      { name: "Redis", icon: "redis", descriptionKey: "skills.redis.desc" },
-    ],
-  },
-  {
-    titleKey: "skills.integrations",
-    skills: [
-      { name: "PIX", icon: "pix", descriptionKey: "skills.pix.desc" },
-      { name: "Stripe", icon: "stripe", descriptionKey: "skills.stripe.desc" },
-      { name: "WhatsApp", icon: "whatsapp", descriptionKey: "skills.whatsapp.desc" },
-      { name: "Meta Pixel", icon: "meta", descriptionKey: "skills.meta.desc" },
-      { name: "Google Ads", icon: "googleads", descriptionKey: "skills.googleads.desc" },
-    ],
-  },
-  {
-    titleKey: "skills.infra",
-    skills: [
-      { name: "Vercel", icon: "vercel", descriptionKey: "skills.vercel.desc" },
-      { name: "Docker", icon: "docker", descriptionKey: "skills.docker.desc" },
-      { name: "Coolify", icon: "coolify", descriptionKey: "skills.coolify.desc" },
-      { name: "Nginx", icon: "nginx", descriptionKey: "skills.nginx.desc" },
-      { name: "Cloudflare", icon: "cloudflare", descriptionKey: "skills.cloudflare.desc" },
-      { name: "Linux", icon: "linux", descriptionKey: "skills.linux.desc" },
-      { name: "Git", icon: "git", descriptionKey: "skills.git.desc" },
-      { name: "GitHub Actions", icon: "githubactions", descriptionKey: "skills.githubactions.desc" },
-      { name: "Bash", icon: "bash", descriptionKey: "skills.bash.desc" },
-    ],
-  },
-  {
-    titleKey: "skills.ai",
-    skills: [
-      { name: "Jev", icon: "typesafe", descriptionKey: "skills.jev.desc" },
-      { name: "OpenAI Codex", icon: "openai", descriptionKey: "skills.openai.desc" },
-      { name: "Claude Code", icon: "claude", descriptionKey: "skills.claude.desc" },
-      { name: "OpenRouter", icon: "openrouter", descriptionKey: "skills.openrouter.desc" },
-      { name: "n8n", icon: "n8n", descriptionKey: "skills.n8n.desc" },
-      { name: "ChatCase", icon: "chatcase", descriptionKey: "skills.chatcase.desc" },
-      { name: "Gemini", icon: "gemini", descriptionKey: "skills.gemini.desc" },
-    ],
   },
 ]
