@@ -31,7 +31,7 @@ const ptBR = {
   "hero.title.a": "Três ecossistemas em produção.",
   "hero.title.b": "Um engenheiro",
   "hero.sub":
-    "Sou Enzo Yoshida, fundador da CasePay, do LotoHub e da Grapnel. Cuido do produto e da engenharia, da primeira conversa com o cliente à operação.",
+    "Sou Enzo Yoshida, fundador do LotoHub e da Grapnel e cofundador da CasePay. Cuido do produto e da engenharia, da primeira conversa com o cliente à operação.",
   "hero.cta": "Ver os três ecossistemas",
   "hero.imageAlt": "Retrato de Enzo Yoshida",
   "hero.reel": "Telas reais dos três produtos",
@@ -120,7 +120,7 @@ const ptBR = {
 
   "experience.ewzxyh.role": "Fundador",
   "experience.ewzxyh.desc":
-    "Meu estúdio de produto. Crio produtos próprios, como a Grapnel (distribuição de contatos e gestão de números de WhatsApp para equipes de vendas) e a Grapnel para agentes (WhatsApp para agentes de IA, por MCP e API), e desenvolvo sob medida para startups, empresas e empreendedores: MVPs, SaaS, dashboards, APIs, integrações e automações. Entre os trabalhos estão o Loteria Marketplace, o site da Loteria Amazonas e a landing page da LorenzPay.",
+    "Meu estúdio de produto. Crio produtos próprios, como a Grapnel (distribuição de contatos e gestão de números de WhatsApp para equipes de vendas) e a Grapnel para agentes (WhatsApp para agentes de IA, por MCP e API), e desenvolvo sob medida para startups, empresas e empreendedores: MVPs, SaaS, dashboards, APIs, integrações e automações. Entre os trabalhos estão o LotoHub Marketplace, o site da Loteria Amazonas e a landing page da LorenzPay.",
   "experience.casepay.role": "Cofundador e engenheiro líder",
   "experience.casepay.desc":
     "Cofundei a CasePay, plataforma que gera cobranças PIX e boleto, confirma o pagamento automaticamente, avisa o cliente e registra tudo no CRM, com o dinheiro direto na conta de quem vende. Atende lotéricas e, com a CasePay Empresas, pequenas empresas. Desenvolvi o produto da primeira versão em Laravel à atual em Next.js: 13 provedores de pagamento, CRM com histórico por cliente, app para iOS e Android, API pública e IA para ler comprovantes e triar mensagens.",
@@ -219,7 +219,7 @@ const enUS: Messages = {
   "hero.title.a": "Three ecosystems in production.",
   "hero.title.b": "One engineer",
   "hero.sub":
-    "I'm Enzo Yoshida, founder of CasePay, LotoHub and Grapnel. I own the product and the engineering, from the first customer conversation to running it in production.",
+    "I'm Enzo Yoshida, founder of LotoHub and Grapnel and co-founder of CasePay. I own the product and the engineering, from the first customer conversation to running it in production.",
   "hero.cta": "See the three ecosystems",
   "hero.imageAlt": "Portrait of Enzo Yoshida",
   "hero.reel": "Real screens from the three products",
@@ -303,7 +303,7 @@ const enUS: Messages = {
 
   "experience.ewzxyh.role": "Founder",
   "experience.ewzxyh.desc":
-    "My product studio. I build my own products, such as Grapnel (contact distribution and WhatsApp number management for sales teams) and Grapnel for agents (WhatsApp for AI agents, over MCP and an API), and custom work for startups, companies and founders: MVPs, SaaS products, dashboards, APIs, integrations and automations. Work includes Loteria Marketplace, the Loteria Amazonas website and the LorenzPay landing page.",
+    "My product studio. I build my own products, such as Grapnel (contact distribution and WhatsApp number management for sales teams) and Grapnel for agents (WhatsApp for AI agents, over MCP and an API), and custom work for startups, companies and founders: MVPs, SaaS products, dashboards, APIs, integrations and automations. Work includes LotoHub Marketplace, the Loteria Amazonas website and the LorenzPay landing page.",
   "experience.casepay.role": "Co-founder and lead engineer",
   "experience.casepay.desc":
     "I co-founded CasePay, a platform that creates PIX and boleto charges, confirms payment automatically, notifies the customer and records everything in a CRM, with the money going straight into the seller's account. It serves lottery retailers and, through CasePay Empresas, small businesses. I built the product from the first version in Laravel to the current one in Next.js: 13 payment providers, a CRM with per-customer history, an iOS and Android app, a public API and AI that reads receipts and triages messages.",

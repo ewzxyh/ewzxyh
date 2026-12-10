@@ -87,7 +87,7 @@ export const loteriaCaseshop: CaseStudy = {
     {
       title: tx("Três origens de bolões", "Three pool sources"),
       description: tx(
-        "API da LotoHub, ConectaLot ou Marketplace da CAIXA. A chamada à LotoHub tem novas tentativas e disjuntor.",
+        "API do LotoHub, ConectaLot ou Marketplace da CAIXA. A chamada ao LotoHub tem novas tentativas e disjuntor.",
         "The LotoHub API, ConectaLot or the CAIXA Marketplace. Calls to LotoHub have retries and a circuit breaker.",
       ),
     },
@@ -114,9 +114,9 @@ export const loteriaCaseshop: CaseStudy = {
     },
   ],
   highlights: [
-    { value: "3", label: tx("Origens de bolões", "Pool sources") },
-    { value: "18+", label: tx("Verificação de idade", "Age verification") },
-    { value: "WhatsApp", label: tx("Onde a compra fecha", "Where the purchase closes") },
+    { value: "3", label: tx("origens de bolões", "pool sources") },
+    { value: "18+", label: tx("verificação de idade", "age verification") },
+    { value: "WhatsApp", label: tx("onde a compra fecha", "where the purchase closes") },
   ],
   media: capturedMedia("loteria-caseshop", "Loteria CaseShop", 6865),
 }

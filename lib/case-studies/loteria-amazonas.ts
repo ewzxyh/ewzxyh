@@ -4,18 +4,18 @@ import type { CaseStudy } from "./types"
 export const loteriaAmazonas: CaseStudy = {
   slug: "loteria-amazonas",
   summary: tx(
-    "Site da Loteria Amazonas | Rainha do Jogo, lotérica de Goiânia desde 1989: bolões oficiais da CAIXA com pedido pelo WhatsApp, hoje publicado na LotoHub com domínio próprio.",
+    "Site da Loteria Amazonas | Rainha do Jogo, lotérica de Goiânia desde 1989: bolões oficiais da CAIXA com pedido pelo WhatsApp, hoje publicado no LotoHub com domínio próprio.",
     "Website for Loteria Amazonas | Rainha do Jogo, a lottery retailer in Goiânia since 1989: official CAIXA pools ordered on WhatsApp, now published on LotoHub on its own domain.",
   ),
   seoDescription: tx(
-    "Estudo de caso da Loteria Amazonas: site de lotérica na LotoHub com bolões da CAIXA, pedido pelo WhatsApp, resultados, domínio próprio e Google Ads.",
+    "Estudo de caso da Loteria Amazonas: site de lotérica no LotoHub com bolões da CAIXA, pedido pelo WhatsApp, resultados, domínio próprio e Google Ads.",
     "Loteria Amazonas case study: a lottery retailer site on LotoHub with CAIXA pools, WhatsApp ordering, results, its own domain and Google Ads.",
   ),
   role: tx("Responsável técnico · site, automação e Google Ads", "Technical lead · site, automation and Google Ads"),
   client: "Loteria Amazonas (Rainha do Jogo)",
   period: tx("dez 2024 – atual", "Dec 2024 – present"),
   status: tx("No ar", "Live"),
-  platform: tx("Site de lotérica na LotoHub, com domínio próprio", "Lottery retailer site on LotoHub, on its own domain"),
+  platform: tx("Site de lotérica no LotoHub, com domínio próprio", "Lottery retailer site on LotoHub, on its own domain"),
   links: [
     { label: "loteriaamazonas.com.br", url: "https://loteriaamazonas.com.br" },
     { label: tx("LotoHub, a plataforma do site", "LotoHub, the platform behind the site"), url: "https://lotohub.com.br" },
@@ -30,16 +30,16 @@ export const loteriaAmazonas: CaseStudy = {
   solution: [
     tx(
       "O site mostra os bolões à venda com o preço da cota, as cotas livres e quantas vezes mais chances que uma aposta simples, com filtros por preço, chances e cotas. O cliente escolhe o bolão, ou monta o pedido por loteria e quantidade de cotas, e a mensagem sai pronta para o WhatsApp. A lotérica confirma e manda a foto do recibo.",
-      "The site lists the pools on sale with the share price, the shares left and how many times more chances than a single bet, with filters by price, chances and shares. Customers pick a pool, or build the order by lottery and number of shares, and the message is ready for WhatsApp. The retailer confirms and sends a photo of the receipt.",
+      "The site lists the pools on sale with the share price, the shares left and how many times the odds of a single bet, with filters by price, chances and shares. Customers pick a pool, or build the order by lottery and number of shares, and the message is ready for WhatsApp. The retailer confirms and sends a photo of the receipt.",
     ),
     tx(
-      "O site começou como um projeto próprio em Next.js e hoje é publicado pela LotoHub, no domínio da lotérica. Além dos bolões, traz os últimos resultados de 11 loterias, o horário de funcionamento com aberta ou fechada na hora, a página da Gisana, a Rainha do Jogo, e os bolões premiados dos últimos 30 dias. O site carrega a tag do Google Ads para medir as campanhas.",
+      "O site começou como um projeto próprio em Next.js e hoje é publicado pelo LotoHub, no domínio da lotérica. Além dos bolões, traz os últimos resultados de 11 loterias, o horário de funcionamento com aberta ou fechada na hora, a página da Gisana, a Rainha do Jogo, e os bolões premiados dos últimos 30 dias. O site carrega a tag do Google Ads para medir as campanhas.",
       "The site started as a standalone Next.js project and is now published by LotoHub, on the retailer's domain. Besides the pools, it shows the latest results for 11 lotteries, opening hours with a live open or closed status, the page of Gisana, the Rainha do Jogo, and the winning pools of the last 30 days. The site loads the Google Ads tag to measure the campaigns.",
     ),
   ],
   contributions: [
     tx("Primeira versão do site, em Next.js", "First version of the site, in Next.js"),
-    tx("Publicação na LotoHub com o domínio da lotérica", "Publishing on LotoHub under the retailer's domain"),
+    tx("Publicação no LotoHub com o domínio da lotérica", "Publishing on LotoHub under the retailer's domain"),
     tx("Vitrine de bolões com pedido pelo WhatsApp", "Pool storefront with WhatsApp ordering"),
     tx("Páginas da lotérica: Gisana, unidade em Goiânia e Mega da Virada", "Retailer pages: Gisana, the Goiânia store and Mega da Virada"),
     tx("Automação do atendimento", "Customer service automation"),
@@ -50,7 +50,7 @@ export const loteriaAmazonas: CaseStudy = {
       title: tx("Bolões à venda", "Pools on sale"),
       description: tx(
         "Preço da cota, cotas livres e quantas vezes mais chances que uma aposta simples, em cartões ou lista, com filtros.",
-        "Share price, shares left and how many times more chances than a single bet, as cards or a list, with filters.",
+        "Share price, shares left and how many times the odds of a single bet, as cards or a list, with filters.",
       ),
     },
     {
@@ -91,16 +91,16 @@ export const loteriaAmazonas: CaseStudy = {
   ],
   engineering: [
     {
-      title: tx("Domínio próprio na LotoHub", "Own domain on LotoHub"),
+      title: tx("Domínio próprio no LotoHub", "Own domain on LotoHub"),
       description: tx(
-        "A aplicação da LotoHub atende loteriaamazonas.com.br. O endereço com www e rainhadojogo.com.br redirecionam para ele.",
+        "A aplicação do LotoHub atende loteriaamazonas.com.br. O endereço com www e rainhadojogo.com.br redirecionam para ele.",
         "The LotoHub application serves loteriaamazonas.com.br. The www address and rainhadojogo.com.br redirect to it.",
       ),
     },
     {
       title: tx("Dados oficiais por uma API em Go", "Official data through a Go API"),
       description: tx(
-        "Bolões, cotas e resultados chegam da API da LotoHub, que sincroniza o Marketplace CAIXA.",
+        "Bolões, cotas e resultados chegam da API do LotoHub, que sincroniza o Marketplace CAIXA.",
         "Pools, shares and results come from the LotoHub API, which syncs the CAIXA Marketplace.",
       ),
     },

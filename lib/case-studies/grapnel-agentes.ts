@@ -137,5 +137,5 @@ export const grapnelAgentes: CaseStudy = {
     { value: "R$ 9,90", label: tx("por número/mês, sem cobrança por mensagem", "per number per month, no per-message fees") },
     { value: tx("8 tentativas", "8 attempts"), label: tx("de entrega de cada evento em 24 horas se o servidor do agente cair", "to deliver each event within 24 hours if the agent's server is down") },
   ],
-  media: capturedMedia("grapnel-agentes", "Grapnel para agentes", 7657),
+  media: capturedMedia("grapnel-agentes", tx("Grapnel para agentes", "Grapnel for agents"), 7657),
 }

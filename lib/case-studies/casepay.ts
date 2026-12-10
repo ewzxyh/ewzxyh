@@ -77,7 +77,7 @@ export const casepay: CaseStudy = {
       title: tx("Página de pagamento com a marca", "Branded payment page"),
       description: tx(
         "O cliente paga numa página com as cores, o logo e o domínio da lotérica, como pix.sualoterica.com.br.",
-        "Customers pay on a page with the retailer's colours, logo and domain, such as pix.sualoterica.com.br.",
+        "Customers pay on a page with the retailer's colors, logo and domain, such as pix.sualoterica.com.br.",
       ),
     },
     {

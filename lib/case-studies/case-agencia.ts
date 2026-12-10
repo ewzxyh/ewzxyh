@@ -20,8 +20,8 @@ export const caseAgencia: CaseStudy = {
   stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Lenis"],
   challenge: [
     tx(
-      "A Case é uma agência digital de Fortaleza que faz sites, sistemas e marketing e criou produtos próprios, como LotoHub, CasePay e ChatCase. O site precisava mostrar tudo isso em uma página, com trabalho real, e terminar em uma conversa.",
-      "Case is a digital agency in Fortaleza that builds websites and systems, runs marketing and created its own products, such as LotoHub, CasePay and ChatCase. The website had to show all of that on one page, with real work, and end in a conversation.",
+      "A Case é uma agência digital de Fortaleza que faz sites, sistemas e marketing e tem produtos próprios, como ChatCase e CaseZap. O site precisava mostrar tudo isso em uma página, com trabalho real, e terminar em uma conversa.",
+      "Case is a digital agency in Fortaleza that builds websites and systems, runs marketing and has its own products, such as ChatCase and CaseZap. The website had to show all of that on one page, with real work, and end in a conversation.",
     ),
     tx(
       "Há muito para mostrar: capturas de sites e apps, campanhas, logos de lotéricas e demonstrações animadas dos produtos. A página precisava carregar tudo isso sem ficar pesada no celular.",
@@ -35,7 +35,7 @@ export const caseAgencia: CaseStudy = {
     ),
     tx(
       "Não há formulário: os botões de contato abrem o WhatsApp do CEO com a mensagem já escrita, e o rodapé traz Instagram, e-mail e endereço. O conteúdo fica em arquivos TypeScript, sem CMS, e as animações só rodam na seção que está na tela.",
-      "There is no form: the contact buttons open the CEO's WhatsApp with the message already written, and the footer has Instagram, e-mail and the address. Content lives in TypeScript files, with no CMS, and animations only run in the section on screen.",
+      "There is no form: the contact buttons open the CEO's WhatsApp with the message already written, and the footer has Instagram, email and the address. Content lives in TypeScript files, with no CMS, and animations only run in the section on screen.",
     ),
   ],
   contributions: [
@@ -65,7 +65,7 @@ export const caseAgencia: CaseStudy = {
       title: tx("O Rei do Bolão é Case", "Loteria Aldeota"),
       description: tx(
         "A Loteria Aldeota com quatro números em forma de bolas de sorteio, seis manchetes de Diário do Nordeste, BNLData e O Povo e o atendimento pelo ChatCase: mais de 5.000 clientes por dia no WhatsApp, em rodízio entre cerca de 30 atendentes.",
-        "Loteria Aldeota with four figures drawn as lottery balls, six headlines from Diário do Nordeste, BNLData and O Povo, and its service on ChatCase: more than 5,000 customers a day on WhatsApp, taking turns between about 30 attendants.",
+        "Loteria Aldeota with four figures drawn as lottery balls, six headlines from Diário do Nordeste, BNLData and O Povo, and its service on ChatCase: more than 5,000 customers a day on WhatsApp, routed across about 30 agents.",
       ),
     },
     {
@@ -86,7 +86,7 @@ export const caseAgencia: CaseStudy = {
       title: tx("Contato pelo WhatsApp", "Contact on WhatsApp"),
       description: tx(
         "Os botões abrem o WhatsApp do CEO com a mensagem pronta. O rodapé traz Instagram, e-mail e endereço.",
-        "Buttons open the CEO's WhatsApp with a ready-made message. The footer has Instagram, e-mail and the address.",
+        "Buttons open the CEO's WhatsApp with a ready-made message. The footer has Instagram, email and the address.",
       ),
     },
   ],

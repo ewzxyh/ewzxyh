@@ -12,7 +12,7 @@ export const lotohub: CaseStudy = {
     "LotoHub case study: a multi-tenant Next.js SaaS for lottery retailers, with website, pools, WhatsApp, social media and management, fed by a Go API.",
   ),
   role: tx("Fundador · produto e engenharia", "Founder · product and engineering"),
-  client: tx("Produto da Case, desenvolvido pela Ewzxyh Labs", "A Case product, built by Ewzxyh Labs"),
+  client: tx("Produto próprio", "Own product"),
   period: tx("dez 2024 – atual", "Dec 2024 – present"),
   status: tx("No ar", "Live"),
   platform: tx("SaaS multi-tenant + sites públicos", "Multi-tenant SaaS + public sites"),
@@ -128,7 +128,7 @@ export const lotohub: CaseStudy = {
       title: tx("Um plano por lotérica", "One plan per retailer"),
       description: tx(
         "Plano Completo a R$ 297 por mês ou R$ 2.970 por ano para quem assinar até 1º de fevereiro de 2027, com o preço travado por 12 meses; depois, R$ 397 ou R$ 3.970. Sem fidelidade, cancelado pelo painel. O uso além do plano entra na fatura, e há um plano grátis com o Radar, o Premiômetro, as artes automáticas e o site no endereço LotoHub.",
-        "The Complete Plan costs R$ 297 a month or R$ 2,970 a year for those who subscribe by 1 February 2027, with the price locked for 12 months; after that, R$ 397 or R$ 3,970. No commitment, cancelled from the dashboard. Usage beyond the plan goes on the invoice, and there is a free plan with the Radar, the Premiômetro, automatic artwork and the site on a LotoHub address.",
+        "The Complete Plan costs R$ 297 a month or R$ 2,970 a year for those who subscribe by 1 February 2027, with the price locked for 12 months; after that, R$ 397 or R$ 3,970. No commitment, canceled from the dashboard. Usage beyond the plan goes on the invoice, and there is a free plan with the Radar, the Premiômetro, automatic artwork and the site on a LotoHub address.",
       ),
     },
   ],

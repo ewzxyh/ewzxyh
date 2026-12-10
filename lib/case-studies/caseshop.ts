@@ -51,7 +51,7 @@ export const caseshop: CaseStudy = {
     },
     {
       title: tx("Planos e área do cliente", "Plans and customer area"),
-      description: tx("O caminho para assinar e para quem já é cliente.", "The way to subscribe, and in for existing customers."),
+      description: tx("O caminho para assinar e para quem já é cliente.", "How to subscribe, and the way in for existing customers."),
     },
   ],
   engineering: [

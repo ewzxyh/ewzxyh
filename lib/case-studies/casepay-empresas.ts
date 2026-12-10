@@ -127,7 +127,7 @@ export const casepayEmpresas: CaseStudy = {
       title: tx("Um manifesto por provedor", "One manifest per provider"),
       description: tx(
         "Cada banco ou gateway declara formas de pagamento, valor mínimo e máximo, parcelas, cancelamento e devolução. A cobrança inválida é recusada antes de chegar ao provedor, e a baixa de pedido, cobrança avulsa e boleto passa pelo mesmo ponto. Itaú, Banco do Brasil, Santander, Sicredi, Bradesco e Inter entraram pelo mesmo caminho.",
-        "Each bank or gateway declares payment methods, minimum and maximum amounts, instalments, cancellation and refunds. An invalid charge is refused before it reaches the provider, and settlement of orders, one-off charges and boletos goes through the same point. Itaú, Banco do Brasil, Santander, Sicredi, Bradesco and Inter came in the same way.",
+        "Each bank or gateway declares payment methods, minimum and maximum amounts, installments, cancellation and refunds. An invalid charge is refused before it reaches the provider, and settlement of orders, one-off charges and boletos goes through the same point. Itaú, Banco do Brasil, Santander, Sicredi, Bradesco and Inter came in the same way.",
       ),
     },
     {

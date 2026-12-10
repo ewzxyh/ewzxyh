@@ -12,7 +12,7 @@ export const marketplaceApi: CaseStudy = {
   ),
   seoDescription: tx(
     "Estudo de caso da LotoHub API: painel e API em Go para lotéricas acompanharem bolões da CAIXA, com código por e-mail, histórico em SQLite e cobrança por UL.",
-    "LotoHub API case study: a Go panel and API for lottery retailers to track CAIXA pools, with e-mail code sign-in, history in SQLite and per-unit billing.",
+    "LotoHub API case study: a Go panel and API for lottery retailers to track CAIXA pools, with email code sign-in, history in SQLite and per-unit billing.",
   ),
   role: tx("Fundador · produto e engenharia", "Founder · product and engineering"),
   client: tx("Produto LotoHub, desenvolvido pela Ewzxyh Labs", "A LotoHub product, built by Ewzxyh Labs"),
@@ -50,7 +50,7 @@ export const marketplaceApi: CaseStudy = {
     tx("Coleta do catálogo nacional e duas capturas por bolão, inicial e final", "National catalog collection and two captures per pool, initial and final"),
     tx("Painel por UL com o progresso da captura e a próxima tentativa", "A per-unit panel with the capture progress and the next attempt"),
     tx("API REST com chaves próprias, feed por cursor e contrato OpenAPI 3.1", "A REST API with the account's own keys, a cursor feed and an OpenAPI 3.1 contract"),
-    tx("Entrada sem senha, com código de 8 números ou botão por e-mail", "Passwordless sign-in with an 8-digit code or a button by e-mail"),
+    tx("Entrada sem senha, com código de 8 números ou botão por e-mail", "Passwordless sign-in with an 8-digit code or a button by email"),
     tx("Planos por capacidade de ULs, com pagamento pela Stripe e cancelamento pelo painel", "Plans by unit capacity, with Stripe payments and cancellation from the panel"),
     tx("Portal de documentação com guias em Node.js, Python, Go e PHP", "A documentation portal with guides in Node.js, Python, Go and PHP"),
   ],
@@ -180,10 +180,10 @@ export const marketplaceApi: CaseStudy = {
         width: 2400,
         height: 1500,
         address: "api.lotohub.com.br/login",
-        alt: tx("Tela de entrada por e-mail, ao lado de uma prévia do painel de lotéricas", "E-mail sign-in screen next to a preview of the retailers panel"),
+        alt: tx("Tela de entrada por e-mail, ao lado de uma prévia do painel de lotéricas", "Email sign-in screen next to a preview of the retailers panel"),
         caption: tx(
           "Entrada sem senha: um código de 8 números e um botão chegam por e-mail; a conta nasce no primeiro acesso.",
-          "Passwordless sign-in: an 8-digit code and a button arrive by e-mail; the account is created on first access.",
+          "Passwordless sign-in: an 8-digit code and a button arrive by email; the account is created on first access.",
         ),
       },
       {

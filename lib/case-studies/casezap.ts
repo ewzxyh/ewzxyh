@@ -93,7 +93,7 @@ export const casezap: CaseStudy = {
     {
       title: tx("Next.js e Supabase no Vercel", "Next.js and Supabase on Vercel"),
       description: tx(
-        "203 rotas de API, 64 migrations e 11 tarefas agendadas, que sincronizam o status das instâncias, renovam cobranças e avisam desconexões.",
+        "203 rotas de API, 64 migrações e 11 tarefas agendadas, que sincronizam o status das instâncias, renovam cobranças e avisam desconexões.",
         "203 API routes, 64 migrations and 11 scheduled jobs that sync instance status, renew charges and send disconnection notices.",
       ),
     },

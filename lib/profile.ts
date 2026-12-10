@@ -349,7 +349,7 @@ export const projects: Project[] = [
       "pt-BR":
         "Painel e API para lotéricas acompanharem os bolões das suas ULs no marketplace da CAIXA, do primeiro registro ao resultado oficial, com o histórico guardado depois que o bolão sai da lista. Entrada por código no e-mail, chaves de API com validade, feed de alterações por cursor e cobrança por UL na Stripe.",
       "en-US":
-        "A panel and API for lottery retailers to follow their units' pools on CAIXA's marketplace, from the first record to the official result, with the history kept after a pool leaves the list. E-mail code sign-in, API keys with expiry, a cursor feed of changes and per-unit billing on Stripe.",
+        "A panel and API for lottery retailers to follow their units' pools on CAIXA's marketplace, from the first record to the official result, with the history kept after a pool leaves the list. Email code sign-in, API keys with expiry, a cursor feed of changes and per-unit billing on Stripe.",
     },
     tags: ["Go", "SQLite", "React", { "pt-BR": "API REST", "en-US": "REST API" }, "Stripe"],
     url: "https://api.lotohub.com.br",
@@ -462,7 +462,7 @@ export const projects: Project[] = [
     context: { "pt-BR": "Cliente", "en-US": "Client" },
     description: {
       "pt-BR":
-        "Site da lotérica Rainha do Jogo, em Goiânia desde 1989, hoje publicado na LotoHub com domínio próprio: vitrine de bolões oficiais da CAIXA com pedido pelo WhatsApp, resultados de 11 loterias e campanhas no Google Ads.",
+        "Site da lotérica Rainha do Jogo, em Goiânia desde 1989, hoje publicado no LotoHub com domínio próprio: vitrine de bolões oficiais da CAIXA com pedido pelo WhatsApp, resultados de 11 loterias e campanhas no Google Ads.",
       "en-US":
         "Website of the Rainha do Jogo lottery retailer, in Goiânia since 1989, now published on LotoHub with its own domain: a storefront of official CAIXA pools with orders on WhatsApp, results for 11 lotteries and Google Ads campaigns.",
     },

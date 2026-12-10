@@ -14,7 +14,7 @@ export const lotohubMarketplace: CaseStudy = {
     "LotoHub Marketplace case study: a Next.js storefront that gathers lottery retailers' pools, shows odds and share price and sends the payment to CAIXA's site.",
   ),
   role: tx("Fundador · produto e engenharia", "Founder · product and engineering"),
-  client: tx("Produto da Case, desenvolvido pela Ewzxyh Labs", "A Case product, built by Ewzxyh Labs"),
+  client: tx("Produto próprio", "Own product"),
   period: tx("jun 2025 – atual", "Jun 2025 – present"),
   status: tx("No ar", "Live"),
   platform: tx("Vitrine pública na web", "Public web storefront"),

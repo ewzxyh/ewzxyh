@@ -72,7 +72,7 @@ const ecosystems: {
     name: "LotoHub",
     url: "https://lotohub.com.br",
     tone: "blue",
-    numbers: [1837, 751, 42],
+    numbers: [1624, 751, 42],
     also: { slug: "marketplace-api", label: "work.lotohub.api" },
     flip: true,
   },
