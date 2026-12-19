@@ -99,7 +99,7 @@ export function CaseStudyPage({
   const reducedMotion = useReducedMotion()
   const rootRef = useRef<HTMLElement>(null)
 
-  const L = (text: Text) => localize(text, locale)
+  const loc = (text: Text) => localize(text, locale)
 
   // The opening block rises with the loader (.rise, like the home page). Here: one reveal for everything marked
   // [data-reveal] as it scrolls in, and a slow drift of the phone over the browser capture.
@@ -134,15 +134,15 @@ export function CaseStudyPage({
   // The phone capture of the home screen, then any other phone screens, each with its caption.
   const phoneShots = [
     ...(mobile ? [{ shot: mobile, caption: t("case.mobile") }] : []),
-    ...(phones ?? []).map((shot) => ({ shot, caption: L(shot.caption ?? shot.alt) })),
+    ...(phones ?? []).map((shot) => ({ shot, caption: loc(shot.caption ?? shot.alt) })),
   ]
 
   const meta: { label: string; value: string }[] = [
-    { label: t("case.role"), value: L(study.role) },
-    { label: t("case.client"), value: L(study.client) },
-    ...(study.period ? [{ label: t("case.period"), value: L(study.period) }] : []),
-    { label: t("case.status"), value: L(study.status) },
-    { label: t("case.platform"), value: L(study.platform) },
+    { label: t("case.role"), value: loc(study.role) },
+    { label: t("case.client"), value: loc(study.client) },
+    ...(study.period ? [{ label: t("case.period"), value: loc(study.period) }] : []),
+    { label: t("case.status"), value: loc(study.status) },
+    { label: t("case.platform"), value: loc(study.platform) },
   ]
 
   return (
@@ -157,20 +157,20 @@ export function CaseStudyPage({
           {t("case.back")}
         </Link>
         <p className="rise mt-8 text-base font-medium text-stone-600" style={{ "--d": "40ms" } as CSSProperties}>
-          {L(project.kind)} · {L(project.context)}
+          {loc(project.kind)} · {loc(project.context)}
         </p>
         <h1
           id="case-title"
           className="rise mt-4 max-w-[18ch] text-balance break-words text-[clamp(2.75rem,11vw,6rem)] font-semibold leading-[0.96] tracking-[-0.045em] text-stone-950"
           style={{ "--d": "80ms" } as CSSProperties}
         >
-          {L(project.title)}
+          {loc(project.title)}
           <Mark />
         </h1>
 
         <div className="rise mt-8 grid gap-10 sm:mt-10 lg:grid-cols-12 lg:gap-12" style={{ "--d": "140ms" } as CSSProperties}>
           <div className="lg:col-span-7">
-            <p className="text-pretty text-xl leading-8 text-stone-600 sm:text-2xl sm:leading-9">{L(study.summary)}</p>
+            <p className="text-pretty text-xl leading-8 text-stone-600 sm:text-2xl sm:leading-9">{loc(study.summary)}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               {live && (
                 <Action href={live.url} external newTab={newTab}>
@@ -187,7 +187,7 @@ export function CaseStudyPage({
                 {study.links.slice(1).map((link) => (
                   <li key={link.url}>
                     <a href={link.url} target="_blank" rel="noopener noreferrer" className={textLink}>
-                      {L(link.label)}
+                      {loc(link.label)}
                       <span className="sr-only"> ({newTab})</span>
                     </a>
                   </li>
@@ -218,12 +218,12 @@ export function CaseStudyPage({
             {desktop ? (
               <div className="relative md:pr-[6%]">
                 <BrowserFrame address={address}>
-                  <Showcase shot={desktop} alt={L(desktop.alt)} />
+                  <Showcase shot={desktop} alt={loc(desktop.alt)} />
                 </BrowserFrame>
                 {mobile && (
                   <div className="case-phone absolute right-0 -bottom-12 hidden w-[21%] max-w-[17rem] md:block">
                     <PhoneFrame>
-                      <Image src={mobile.src} alt={L(mobile.alt)} width={mobile.width} height={mobile.height} sizes="18vw" className="block h-auto w-full" />
+                      <Image src={mobile.src} alt={loc(mobile.alt)} width={mobile.width} height={mobile.height} sizes="18vw" className="block h-auto w-full" />
                     </PhoneFrame>
                   </div>
                 )}
@@ -240,9 +240,9 @@ export function CaseStudyPage({
         <section aria-label={t("case.highlights")} className={`${column} pt-12 sm:pt-16`}>
           <dl className={`grid gap-3 sm:gap-5 ${study.highlights.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
             {study.highlights.map((item) => (
-              <div key={L(item.label)} data-reveal="" className="flex flex-col-reverse justify-end gap-2 rounded-4xl bg-stone-100 p-7 sm:p-8">
-                <dt className="text-pretty text-base leading-6 text-stone-600">{L(item.label)}</dt>
-                <dd className="text-balance text-4xl font-semibold leading-none tracking-[-0.04em] tabular-nums text-stone-950 sm:text-5xl">{L(item.value)}</dd>
+              <div key={loc(item.label)} data-reveal="" className="flex flex-col-reverse justify-end gap-2 rounded-4xl bg-stone-100 p-7 sm:p-8">
+                <dt className="text-pretty text-base leading-6 text-stone-600">{loc(item.label)}</dt>
+                <dd className="text-balance text-4xl font-semibold leading-none tracking-[-0.04em] tabular-nums text-stone-950 sm:text-5xl">{loc(item.value)}</dd>
               </div>
             ))}
           </dl>
@@ -252,8 +252,8 @@ export function CaseStudyPage({
       <Part title={t("case.challenge")}>
         <div className="max-w-[68ch] space-y-5" data-reveal="">
           {study.challenge.map((paragraph) => (
-            <p key={L(paragraph).slice(0, 32)} className={prose}>
-              {L(paragraph)}
+            <p key={loc(paragraph).slice(0, 32)} className={prose}>
+              {loc(paragraph)}
             </p>
           ))}
         </div>
@@ -263,9 +263,9 @@ export function CaseStudyPage({
       <Part title={t("case.contributions")}>
         <ol className="border-t border-stone-200">
           {study.contributions.map((item, index) => (
-            <li key={L(item)} data-reveal="" className="flex gap-5 border-b border-stone-200 py-5">
+            <li key={loc(item)} data-reveal="" className="flex gap-5 border-b border-stone-200 py-5">
               <span className="w-6 flex-none text-lg font-semibold tabular-nums text-stone-500">{index + 1}</span>
-              <span className="text-pretty text-lg leading-7 text-stone-950">{L(item)}</span>
+              <span className="text-pretty text-lg leading-7 text-stone-950">{loc(item)}</span>
             </li>
           ))}
         </ol>
@@ -274,8 +274,8 @@ export function CaseStudyPage({
       <Part title={t("case.solution")}>
         <div className="max-w-[68ch] space-y-5" data-reveal="">
           {study.solution.map((paragraph) => (
-            <p key={L(paragraph).slice(0, 32)} className={prose}>
-              {L(paragraph)}
+            <p key={loc(paragraph).slice(0, 32)} className={prose}>
+              {loc(paragraph)}
             </p>
           ))}
         </div>
@@ -288,9 +288,9 @@ export function CaseStudyPage({
         </h2>
         <ul className="mt-10 grid gap-3 sm:mt-14 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
           {study.features.map((feature) => (
-            <li key={L(feature.title)} data-reveal="" className="rounded-4xl bg-stone-100 p-7 sm:p-8">
-              <h3 className="text-pretty text-xl font-semibold leading-6 tracking-[-0.02em] text-stone-950">{L(feature.title)}</h3>
-              <p className="mt-2.5 text-pretty text-base leading-6 text-stone-600">{L(feature.description)}</p>
+            <li key={loc(feature.title)} data-reveal="" className="rounded-4xl bg-stone-100 p-7 sm:p-8">
+              <h3 className="text-pretty text-xl font-semibold leading-6 tracking-[-0.02em] text-stone-950">{loc(feature.title)}</h3>
+              <p className="mt-2.5 text-pretty text-base leading-6 text-stone-600">{loc(feature.description)}</p>
             </li>
           ))}
         </ul>
@@ -299,9 +299,9 @@ export function CaseStudyPage({
       <Part title={t("case.engineering")}>
         <div className="border-t border-stone-200">
           {study.engineering.map((item) => (
-            <div key={L(item.title)} data-reveal="" className="grid gap-2 border-b border-stone-200 py-6 sm:grid-cols-[minmax(0,14rem)_minmax(0,1fr)] sm:gap-8">
-              <h3 className="text-pretty text-lg font-semibold leading-6 tracking-[-0.02em] text-stone-950">{L(item.title)}</h3>
-              <p className="text-pretty text-base leading-7 text-stone-600">{L(item.description)}</p>
+            <div key={loc(item.title)} data-reveal="" className="grid gap-2 border-b border-stone-200 py-6 sm:grid-cols-[minmax(0,14rem)_minmax(0,1fr)] sm:gap-8">
+              <h3 className="text-pretty text-lg font-semibold leading-6 tracking-[-0.02em] text-stone-950">{loc(item.title)}</h3>
+              <p className="text-pretty text-base leading-7 text-stone-600">{loc(item.description)}</p>
             </div>
           ))}
         </div>
@@ -318,7 +318,7 @@ export function CaseStudyPage({
               </h2>
               <p className={`mt-4 ${prose}`}>{t("case.fullPageHint")}</p>
               <div className="mt-10 sm:mt-14">
-                <ScrollThrough src={full.src} width={full.width} height={full.height} alt={L(full.alt)} address={address} />
+                <ScrollThrough src={full.src} width={full.width} height={full.height} alt={loc(full.alt)} address={address} />
               </div>
             </>
           )}
@@ -334,9 +334,9 @@ export function CaseStudyPage({
                 {extra?.map((shot) => (
                   <figure key={shot.src} data-reveal="" className="grid items-start gap-5 lg:grid-cols-12 lg:gap-12">
                     <BrowserFrame address={shot.address ?? address} className="lg:order-2 lg:col-span-8">
-                      <Image src={shot.src} alt={L(shot.alt)} width={shot.width} height={shot.height} sizes="(min-width: 1024px) 700px, 90vw" className="block h-auto w-full" />
+                      <Image src={shot.src} alt={loc(shot.alt)} width={shot.width} height={shot.height} sizes="(min-width: 1024px) 700px, 90vw" className="block h-auto w-full" />
                     </BrowserFrame>
-                    {shot.caption && <figcaption className={`max-w-[46ch] lg:order-1 lg:col-span-4 lg:pt-10 ${prose}`}>{L(shot.caption)}</figcaption>}
+                    {shot.caption && <figcaption className={`max-w-[46ch] lg:order-1 lg:col-span-4 lg:pt-10 ${prose}`}>{loc(shot.caption)}</figcaption>}
                   </figure>
                 ))}
                 {phoneShots.length > 0 && (
@@ -344,7 +344,7 @@ export function CaseStudyPage({
                     {phoneShots.map(({ shot, caption }) => (
                       <figure key={shot.src} data-reveal="" className="w-full max-w-[16rem]">
                         <PhoneFrame>
-                          <Image src={shot.src} alt={L(shot.alt)} width={shot.width} height={shot.height} sizes="(min-width: 768px) 16rem, 70vw" className="block h-auto w-full" />
+                          <Image src={shot.src} alt={loc(shot.alt)} width={shot.width} height={shot.height} sizes="(min-width: 768px) 16rem, 70vw" className="block h-auto w-full" />
                         </PhoneFrame>
                         <figcaption className="mt-4 text-center text-base text-stone-600">{caption}</figcaption>
                       </figure>
